@@ -136,16 +136,17 @@ graph TD
 
 ### 3.5. Funções de Servidor, Utilitários & Hooks
 
-| Módulo                | Arquivo                          | Responsabilidade                                                                                                                                                                                               |
-| --------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Contact Client/Fn** | `src/lib/contact.ts`             | Define `createContactSchema(messages)` (validação Zod bilíngue), `contactSchema` (Zod server-side: `name`, `email`, `message`) e a função servidora `sendContactMessage = createServerFn({ method: "POST" })`. |
-| **Contact Mailer**    | `src/lib/contact-mail.server.ts` | Executado exclusivamente no servidor. Lê variáveis de ambiente (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`), escapa HTML e envia requisição HTTPS para a API do Resend.                        |
-| **useRevealOnScroll** | `src/hooks/useRevealOnScroll.ts` | Marca como `pending` apenas os elementos `[data-reveal]` abaixo da dobra e os revela com `IntersectionObserver`. Sem JS ou com movimento reduzido, tudo fica visível.                                          |
-| **Error Capture**     | `src/lib/error-capture.ts`       | Intercepta erros não capturados e chamadas `console.error` para contornar limitações do h3, mantendo stack traces e causas de erro.                                                                            |
-| **Error Page**        | `src/lib/error-page.ts`          | Template HTML puro para respostas 500 caso ocorra falha catastrófica de SSR sem quebrar a resposta HTTP.                                                                                                       |
-| **Utils**             | `src/lib/utils.ts`               | `cn(...inputs)` (`clsx` + `tailwind-merge`) e `prefersReducedMotion()`.                                                                                                                                        |
-| **useCopyEmail**      | `src/hooks/useCopyEmail.ts`      | Copia o e-mail para `navigator.clipboard`, altera ícone temporariamente por 2s e dispara toast no Sonner (com ajuste mobile/desktop).                                                                          |
-| **useMobile**         | `src/hooks/use-mobile.tsx`       | Hook que escuta a media query `(max-width: 767px)` para alternar layouts e comportamentos dinâmicos.                                                                                                           |
+| Módulo                | Arquivo                           | Responsabilidade                                                                                                                                                                                                                                                   |
+| --------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Contact Client/Fn** | `src/lib/contact.ts`              | Define `createContactSchema(messages)` (validação Zod bilíngue), `contactSchema` (Zod server-side: `name`, `email`, `message`), o envelope com `website` (honeypot) e `startedAt`, e a função servidora `sendContactMessage = createServerFn({ method: "POST" })`. |
+| **Contact Guard**     | `src/lib/contact-guard.server.ts` | Só no servidor. Rate limit por IP (5/10 min) + limite global por isolate, leitura de `CF-Connecting-IP`, binding opcional `CONTACT_RATE_LIMITER` e detecção de bot (honeypot + tempo mínimo).                                                                      |
+| **Contact Mailer**    | `src/lib/contact-mail.server.ts`  | Executado exclusivamente no servidor. Lê variáveis de ambiente (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`), escapa HTML e envia requisição HTTPS para a API do Resend.                                                                            |
+| **useRevealOnScroll** | `src/hooks/useRevealOnScroll.ts`  | Marca como `pending` apenas os elementos `[data-reveal]` abaixo da dobra e os revela com `IntersectionObserver`. Sem JS ou com movimento reduzido, tudo fica visível.                                                                                              |
+| **Error Capture**     | `src/lib/error-capture.ts`        | Intercepta erros não capturados e chamadas `console.error` para contornar limitações do h3, mantendo stack traces e causas de erro.                                                                                                                                |
+| **Error Page**        | `src/lib/error-page.ts`           | Template HTML puro para respostas 500 caso ocorra falha catastrófica de SSR sem quebrar a resposta HTTP.                                                                                                                                                           |
+| **Utils**             | `src/lib/utils.ts`                | `cn(...inputs)` (`clsx` + `tailwind-merge`) e `prefersReducedMotion()`.                                                                                                                                                                                            |
+| **useCopyEmail**      | `src/hooks/useCopyEmail.ts`       | Copia o e-mail para `navigator.clipboard`, altera ícone temporariamente por 2s e dispara toast no Sonner (com ajuste mobile/desktop).                                                                                                                              |
+| **useMobile**         | `src/hooks/use-mobile.tsx`        | Hook que escuta a media query `(max-width: 767px)` para alternar layouts e comportamentos dinâmicos.                                                                                                                                                               |
 
 ---
 
@@ -279,8 +280,9 @@ O projeto utiliza **Tailwind CSS v4** com tokens declarados via `@theme inline` 
 ## 8. Comandos e Scripts de Automação
 
 - `npm run dev`: Inicia o servidor Vite local na porta configurada (`http://localhost:8080`).
-- `npm run build`: Executa `vite build` gerando a saída SSR Nitro em `.output/` e roda em seguida `node scripts/attach-contact-secret.mjs`.
-- `scripts/attach-contact-secret.mjs`: Script pós-build que lê `RESEND_API_KEY` do ambiente de CI/build e injeta no arquivo `.output/server/wrangler.json` para que o worker Cloudflare receba o segredo.
+- `npm run build`: Executa `vite build` gerando a saída SSR Nitro em `.output/`. Nenhum segredo é lido ou gravado no build.
+- **Segredos**: `RESEND_API_KEY` deve ser registrada como Worker secret (`npx wrangler secret put RESEND_API_KEY`), nunca como `vars` no `wrangler.json`.
+- **Headers de segurança**: aplicados por `securityHeadersMiddleware` em `src/start.ts` (CSP, HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`).
 
 ---
 

@@ -64,6 +64,8 @@ export function Contact() {
   const { copied, copyEmail } = useCopyEmail();
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const successHeading = useRef<HTMLHeadingElement>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
+  const formOpenedAt = useRef(Date.now());
   const schema = useMemo(() => createContactSchema(contact.validation), [contact.validation]);
 
   const {
@@ -83,7 +85,13 @@ export function Contact() {
   const onSubmit = async (data: ContactFormData) => {
     setFormStatus("submitting");
     try {
-      await sendContactMessage({ data });
+      await sendContactMessage({
+        data: {
+          ...data,
+          website: honeypot.current?.value ?? "",
+          startedAt: formOpenedAt.current,
+        },
+      });
       setFormStatus("success");
       reset();
     } catch (error) {
@@ -195,7 +203,10 @@ export function Contact() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFormStatus("idle")}
+                  onClick={() => {
+                    formOpenedAt.current = Date.now();
+                    setFormStatus("idle");
+                  }}
                   className={buttonClasses("secondary", "sm")}
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden />
@@ -204,6 +215,21 @@ export function Contact() {
               </div>
             ) : (
               <form key="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="contact-hp">Não preencha este campo</label>
+                  <input
+                    ref={honeypot}
+                    id="contact-hp"
+                    name="contact_hp"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <h3 className="text-xl font-semibold tracking-tight">{contact.formTitle}</h3>
 
                 {formStatus === "error" && (

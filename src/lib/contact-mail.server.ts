@@ -57,6 +57,6 @@ export async function deliverContactMessage(data: ContactFormData) {
     throw new Error("Não foi possível entregar a mensagem.");
   }
 
-  console.info(`[CONTATO] Mensagem enviada para ${to}.`);
+  console.info("[CONTATO] Mensagem enviada com sucesso.");
   return { success: true as const, timestamp: new Date().toISOString() };
 }

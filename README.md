@@ -27,3 +27,47 @@ npm run build
 # Pré-visualizar build
 npm run preview
 ```
+
+## 🔐 Segurança e deploy
+
+- **Segredos só como Worker secret.** `RESEND_API_KEY` é lida em runtime e nunca é
+  gravada no build. Registre-a assim:
+
+  ```sh
+  npx wrangler secret put RESEND_API_KEY
+  ```
+
+  Use uma chave do Resend com escopo **Sending access** (nunca Full access).
+  `CONTACT_TO_EMAIL` e `CONTACT_FROM_EMAIL` podem ser `vars` normais, pois não são credenciais.
+
+- **Headers de segurança** (CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`,
+  `Referrer-Policy`, `Permissions-Policy`, `COOP`) são aplicados pelo middleware em
+  `src/start.ts`, inclusive nas respostas SSR. `public/_headers` não cobre HTML gerado
+  pelo Worker, por isso os headers ficam no código.
+
+- **Formulário de contato.** O endpoint `POST /_serverFn/*` tem:
+  - campo-armadilha (honeypot) e tempo mínimo de preenchimento;
+  - limite por IP (5 envios / 10 min) e limite global por isolate;
+  - resposta `429` com `Retry-After` quando o limite é atingido.
+
+  Para proteção completa, crie uma regra de **Rate limiting** no WAF da Cloudflare
+  para `/_serverFn/*` (por exemplo: 5 requisições por minuto por IP → block por 10 min).
+  Opcionalmente, ative o Turnstile no formulário.
+
+- **Binding opcional de rate limit.** Se você declarar `CONTACT_RATE_LIMITER` no
+  `wrangler.json`, o código passa a usá-lo automaticamente, sem mudanças:
+
+  ```jsonc
+  {
+    "ratelimits": [
+      {
+        "name": "CONTACT_RATE_LIMITER",
+        "namespace_id": "1001",
+        "simple": { "limit": 5, "period": 60 },
+      },
+    ],
+  }
+  ```
+
+- **Rotação.** Se a chave já foi publicada como `var` em algum deploy, gere uma nova
+  no Resend, atualize o secret e revogue a antiga.

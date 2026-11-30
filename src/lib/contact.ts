@@ -31,9 +31,39 @@ export const contactSchema = createContactSchema(defaultValidationMessages);
 
 export type ContactFormData = z.infer<typeof contactSchema>;
 
+/**
+ * Envelope aceito pelo servidor: os campos do formulário mais dois sinais
+ * anti-bot que nunca são exibidos ao usuário.
+ * - `website`: campo-armadilha (honeypot)
+ * - `startedAt`: instante em que o formulário foi aberto no navegador
+ */
+const contactEnvelopeSchema = contactSchema.extend({
+  website: z.string().max(200).optional(),
+  startedAt: z.number().int().nonnegative().optional(),
+});
+
 export const sendContactMessage = createServerFn({ method: "POST" })
-  .validator((data: unknown) => contactSchema.parse(data))
+  .validator((data: unknown) => contactEnvelopeSchema.parse(data))
   .handler(async ({ data }) => {
+    const { looksLikeBot, checkContactRateLimit } = await import("./contact-guard.server");
+
+    if (looksLikeBot(data)) {
+      // Resposta idêntica ao sucesso: não dá ao bot um sinal para recalibrar.
+      return { success: true as const, timestamp: new Date().toISOString() };
+    }
+
+    const limit = await checkContactRateLimit();
+    if (!limit.allowed) {
+      throw new Response("Too Many Requests", {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      });
+    }
+
     const { deliverContactMessage } = await import("./contact-mail.server");
-    return deliverContactMessage(data);
+    return deliverContactMessage({
+      name: data.name,
+      email: data.email,
+      message: data.message,
+    });
   });

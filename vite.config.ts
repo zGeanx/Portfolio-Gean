@@ -8,10 +8,15 @@ import { nitro } from "nitro/vite";
 const serverEnvKeys = ["RESEND_API_KEY", "CONTACT_TO_EMAIL", "CONTACT_FROM_EMAIL"] as const;
 
 export default defineConfig(({ command, mode }) => {
-  const fileEnv = loadEnv(mode, process.cwd(), "");
-  for (const key of serverEnvKeys) {
-    const value = fileEnv[key];
-    if (value && !process.env[key]) process.env[key] = value;
+  // Apenas no servidor de desenvolvimento local: o Vite não repassa o .env para
+  // o process.env do servidor. Em produção a chave é um Worker secret e nunca é
+  // lida (nem gravada) durante o build.
+  if (command === "serve") {
+    const fileEnv = loadEnv(mode, process.cwd(), "");
+    for (const key of serverEnvKeys) {
+      const value = fileEnv[key];
+      if (value && !process.env[key]) process.env[key] = value;
+    }
   }
 
   return {

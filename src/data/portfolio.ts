@@ -62,9 +62,7 @@ export const techGroups = [
   },
 ] as const;
 
-export type TechGroupId = (typeof techGroups)[number]["id"];
-
-export type ProjectId = "pulso-tv" | "sistema-de-folgas" | "api-pulso" | "books-library";
+type ProjectId = "pulso-tv" | "sistema-de-folgas" | "api-pulso" | "books-library";
 
 export type Project = {
   id: ProjectId;
@@ -115,7 +113,5 @@ export const pillars = [
   { id: "apis", projects: ["sistema-de-folgas", "api-pulso", "books-library"] },
   { id: "delivery", projects: ["pulso-tv", "api-pulso", "sistema-de-folgas", "books-library"] },
 ] as const satisfies readonly { id: string; projects: readonly ProjectId[] }[];
-
-export type PillarId = (typeof pillars)[number]["id"];
 
 export const publishedProjectCount = projects.filter((project) => project.demo).length;

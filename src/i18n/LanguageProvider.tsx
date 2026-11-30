@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Language = "pt-BR" | "en";
 
@@ -155,7 +155,6 @@ const ptBR = {
   footer: {
     tagline: "Desenvolvedor Front-end · Pelotas, RS",
     rightsReserved: "Todos os direitos reservados.",
-    builtWith: "Feito com TanStack Start, React e Tailwind CSS.",
     copyEmail: "Copiar e-mail",
     backToTop: "Voltar ao topo",
   },
@@ -328,7 +327,6 @@ const en: Messages = {
   footer: {
     tagline: "Front-end Developer · Pelotas, Brazil",
     rightsReserved: "All rights reserved.",
-    builtWith: "Built with TanStack Start, React and Tailwind CSS.",
     copyEmail: "Copy email",
     backToTop: "Back to top",
   },

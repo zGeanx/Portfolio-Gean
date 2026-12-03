@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { profile, sectionIds, type SectionId } from "@/data/portfolio";
 import { languages, useLanguage } from "@/i18n/LanguageProvider";
-import { cn } from "@/lib/utils";
+import { cn, prefersReducedMotion } from "@/lib/utils";
 import { useTheme } from "@/theme/ThemeProvider";
 import { scrollToSection } from "./internalNavigation";
 
@@ -19,7 +19,7 @@ function LanguageToggle({ large = false }: { large?: boolean }) {
       aria-label={messages.header.languageLabel}
       className={cn(
         "inline-flex items-center rounded-sm border border-border p-0.5 font-mono text-[11px] font-medium",
-        large ? "h-11" : "h-9",
+        large ? "p-0.5" : "h-9",
       )}
     >
       {languages.map((item) => {
@@ -33,8 +33,8 @@ function LanguageToggle({ large = false }: { large?: boolean }) {
             aria-pressed={active}
             onClick={() => setLanguage(item.code)}
             className={cn(
-              "inline-flex h-full items-center justify-center rounded-[2px] tracking-[0.12em] transition-colors duration-150",
-              large ? "min-w-12 px-3" : "min-w-9 px-2",
+              "inline-flex items-center justify-center rounded-[2px] tracking-[0.12em] transition-colors duration-150",
+              large ? "min-h-11 min-w-12 px-3" : "h-full min-w-9 px-2",
               active
                 ? "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground",
@@ -100,40 +100,145 @@ function useActiveSection() {
 export function Header() {
   const { messages } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [menuRendered, setMenuRendered] = useState(false);
+  const [menuClosing, setMenuClosing] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeSection, setActiveSection] = useActiveSection();
+  const headerRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const firstMobileLink = useRef<HTMLAnchorElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+
+  const openMenu = useCallback(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setMenuClosing(false);
+    setMenuRendered(true);
+    setOpen(true);
+    setHeaderHidden(false);
+  }, []);
+
+  const closeMenu = useCallback((immediate = false) => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setOpen(false);
+    document.body.style.overflow = "";
+    if (immediate || prefersReducedMotion()) {
+      setMenuClosing(false);
+      setMenuRendered(false);
+      return;
+    }
+    setMenuClosing(true);
+    closeTimerRef.current = setTimeout(() => {
+      setMenuClosing(false);
+      setMenuRendered(false);
+    }, 200);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    let rafId = 0;
+    let lastScrollY = window.scrollY;
+
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
+      if (!isMobileViewport || prefersReducedMotion()) {
+        setHeaderHidden((prev) => (prev ? false : prev));
+        lastScrollY = y;
+        return;
+      }
+
+      if (y < 80 || headerRef.current?.contains(document.activeElement)) {
+        setHeaderHidden((prev) => (prev ? false : prev));
+        lastScrollY = y;
+        return;
+      }
+
+      const delta = y - lastScrollY;
+      if (delta > 10 && y > 120) {
+        setHeaderHidden((prev) => (prev ? prev : true));
+        lastScrollY = y;
+      } else if (delta < -6) {
+        setHeaderHidden((prev) => (prev ? false : prev));
+        lastScrollY = y;
+      } else if (Math.abs(delta) > 2) {
+        lastScrollY = y;
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     firstMobileLink.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpen(false);
+      closeMenu();
       menuButton.current?.focus();
     };
     const desktop = window.matchMedia("(min-width: 768px)");
     const closeOnDesktop = () => {
-      if (desktop.matches) setOpen(false);
+      if (desktop.matches) closeMenu(true);
     };
 
     window.addEventListener("keydown", closeOnEscape);
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
       desktop.removeEventListener("change", closeOnDesktop);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   const navigate = (event: React.MouseEvent<HTMLElement>, id: SectionId) => {
     setActiveSection(id);
-    setOpen(false);
+    closeMenu();
     scrollToSection(event, id);
   };
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <>
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        style={{ transform: "scaleX(0)" }}
+        className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top,0px)] z-[60] h-[2px] origin-left bg-primary md:hidden"
+      />
+      <header
+        ref={headerRef}
+        className={cn(
+          "site-header sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md max-md:pt-[env(safe-area-inset-top,0px)] max-md:transition-transform max-md:duration-[250ms] max-md:ease-[var(--ease-out)]",
+          headerHidden && !open && "max-md:-translate-y-full",
+        )}
+      >
       <div className="shell flex h-16 items-center justify-between gap-6">
         <a
           href="#inicio"
@@ -192,7 +297,7 @@ export function Header() {
         <button
           ref={menuButton}
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => (open ? closeMenu() : openMenu())}
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? messages.header.closeMenu : messages.header.openMenu}
@@ -205,56 +310,66 @@ export function Header() {
         </button>
       </div>
 
-      {open && (
-        <>
-          <div
-            aria-hidden
-            onClick={() => setOpen(false)}
-            className="fade-in absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--header-height))] bg-background/70 backdrop-blur-sm md:hidden"
-          />
-          <div
-            id="mobile-nav"
-            className="menu-pop absolute inset-x-0 top-full z-50 border-b border-border bg-background shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)] md:hidden"
-          >
-            <nav aria-label={messages.header.navLabel}>
-              <ul className="shell flex flex-col py-2">
-                {mobileNav.map((id, index) => {
-                  const isActive = activeSection === id;
-                  return (
-                    <li key={id} className="border-b border-border last:border-b-0">
-                      <a
-                        ref={index === 0 ? firstMobileLink : undefined}
-                        href={`#${id}`}
-                        aria-current={isActive ? "location" : undefined}
-                        onClick={(event) => navigate(event, id)}
+      {menuRendered && (
+        <div
+          id="mobile-nav"
+          data-state={menuClosing ? "closing" : "open"}
+          className="mobile-nav-panel absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-100%)] min-h-[calc(100dvh-var(--header-height))] flex-col justify-between overflow-y-auto overscroll-contain bg-background pb-[max(1rem,env(safe-area-inset-bottom,0px))] md:hidden"
+        >
+          <nav aria-label={messages.header.navLabel}>
+            <ul className="shell flex flex-col py-3">
+              {mobileNav.map((id, index) => {
+                const isActive = activeSection === id;
+                return (
+                  <li
+                    key={id}
+                    style={{ "--stagger-delay": `${index * 35}ms` } as CSSProperties}
+                    className="mobile-stagger-item border-b border-border"
+                  >
+                    <a
+                      ref={index === 0 ? firstMobileLink : undefined}
+                      href={`#${id}`}
+                      aria-current={isActive ? "location" : undefined}
+                      onClick={(event) => navigate(event, id)}
+                      className={cn(
+                        "tappable-mobile flex min-h-15 items-center justify-between gap-4 py-3 text-2xl font-semibold tracking-tight transition-colors active:text-primary",
+                        isActive ? "text-primary" : "text-foreground",
+                      )}
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        {isActive && (
+                          <span aria-hidden className="h-5 w-0.5 shrink-0 rounded-full bg-primary" />
+                        )}
+                        {messages.header.nav[id]}
+                      </span>
+                      <span
+                        aria-hidden
                         className={cn(
-                          "flex min-h-14 items-center justify-between text-xl font-semibold tracking-tight transition-colors",
-                          isActive ? "text-foreground" : "text-muted-foreground",
+                          "font-mono text-xs font-medium",
+                          isActive ? "text-primary" : "text-muted-foreground",
                         )}
                       >
-                        {messages.header.nav[id]}
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "font-mono text-xs font-normal",
-                            isActive ? "text-primary" : "text-muted-foreground",
-                          )}
-                        >
-                          0{index + 1}
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-            <div className="shell flex items-center justify-between gap-4 border-t border-border py-4">
-              <LanguageToggle large />
-              <ThemeToggle large />
-            </div>
+                        0{index + 1}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div aria-hidden onClick={() => closeMenu()} className="min-h-8 flex-1" />
+
+          <div
+            style={{ "--stagger-delay": "140ms" } as CSSProperties}
+            className="mobile-stagger-item shell flex items-center justify-between gap-4 border-t border-border py-4"
+          >
+            <LanguageToggle large />
+            <ThemeToggle large />
           </div>
-        </>
+        </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

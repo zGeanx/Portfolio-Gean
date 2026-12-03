@@ -10,6 +10,7 @@ export function useRevealOnScroll() {
     );
     if (targets.length === 0) return;
 
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -18,7 +19,7 @@ export function useRevealOnScroll() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: isMobile ? "0px 0px -12% 0px" : "0px 0px -8% 0px" },
     );
 
     for (const element of targets) {

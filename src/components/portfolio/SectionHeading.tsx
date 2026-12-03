@@ -23,7 +23,7 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && (
-        <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+        <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-muted-foreground text-pretty md:mt-5 md:text-lg">
           {intro}
         </p>
       )}

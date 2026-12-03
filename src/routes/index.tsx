@@ -1,6 +1,7 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
 import { Contact } from "@/components/portfolio/Contact";
+import { FloatingContactCta } from "@/components/portfolio/FloatingContactCta";
 import { Footer } from "@/components/portfolio/Footer";
 import { Header } from "@/components/portfolio/Header";
 import { Hero } from "@/components/portfolio/Hero";
@@ -120,6 +121,7 @@ function PortfolioPage() {
         <Contact />
       </main>
       <Footer />
+      <FloatingContactCta />
       <PortfolioToaster />
     </div>
   );

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { links } from "@/data/portfolio";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { prefersReducedMotion } from "@/lib/utils";
 
 export function useCopyEmail() {
   const { messages } = useLanguage();
@@ -21,6 +22,13 @@ export function useCopyEmail() {
     const toastPosition = isMobile ? "top-center" : "bottom-center";
     try {
       await navigator.clipboard.writeText(links.email);
+      if (isMobile && !prefersReducedMotion() && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(10);
+        } catch {
+          // Ignore platforms/contexts that disallow vibration
+        }
+      }
       setCopied(true);
       if (resetTimer.current) clearTimeout(resetTimer.current);
       resetTimer.current = setTimeout(() => setCopied(false), 2000);

@@ -46,6 +46,12 @@ const ptBR = {
       education: { label: "Formação", value: "ADS · Senac RS", detail: "Concluída em 2026" },
       location: { label: "Base", value: "Pelotas, RS", detail: "Aberto a trabalho remoto" },
     },
+    factsMobile: {
+      projects: { label: "Projetos", detail: "Demo e código aberto" },
+      focus: { label: "Foco", value: "React & TS", detail: "Next.js, Vite e Tailwind" },
+      education: { label: "Formação", value: "ADS · Senac RS", detail: "Concluída em 2026" },
+      location: { label: "Base", value: "Pelotas, RS", detail: "Aberto a remoto" },
+    },
   },
   about: {
     title: "Front-end com visão de ponta a ponta.",
@@ -74,10 +80,20 @@ const ptBR = {
     title: "Tecnologias com que trabalho.",
     intro:
       "O foco principal está no ecossistema React e TypeScript. No back-end e na infraestrutura, uso o que cada projeto pede.",
+    tabsLabel: "Categorias de tecnologias",
     groups: {
-      frontend: { title: "Front-end", summary: "Interfaces rápidas, acessíveis e responsivas." },
-      backend: { title: "Back-end", summary: "APIs REST, autenticação e regras de negócio." },
+      frontend: {
+        tab: "Front-end",
+        title: "Front-end",
+        summary: "Interfaces rápidas, acessíveis e responsivas.",
+      },
+      backend: {
+        tab: "Back-end",
+        title: "Back-end",
+        summary: "APIs REST, autenticação e regras de negócio.",
+      },
       delivery: {
+        tab: "Dados",
         title: "Dados e entrega",
         summary: "Bancos relacionais, containers e deploy na borda.",
       },
@@ -91,6 +107,13 @@ const ptBR = {
     viewProject: "Ver projeto",
     viewCode: "Código",
     stackLabel: "Tecnologias utilizadas",
+    readMore: "Ver mais",
+    readLess: "Ver menos",
+    expandStackAria: "Mostrar todas as tecnologias de",
+    zoomShot: "Ampliar",
+    zoomAria: "Ampliar captura de tela de",
+    closePreview: "Fechar visualização",
+    panHint: "Arraste para o lado para ver a tela completa",
     entries: {
       "pulso-tv": {
         category: "Conteúdo e transmissões",
@@ -217,6 +240,12 @@ const en: Messages = {
       },
       location: { label: "Based in", value: "Pelotas, Brazil", detail: "Open to remote work" },
     },
+    factsMobile: {
+      projects: { label: "Projects", detail: "Live demo & open source" },
+      focus: { label: "Focus", value: "React & TS", detail: "Next.js, Vite & Tailwind" },
+      education: { label: "Degree", value: "ADS · Senac RS", detail: "Completed in 2026" },
+      location: { label: "Location", value: "Pelotas, BR", detail: "Open to remote" },
+    },
   },
   about: {
     title: "Front-end with an end-to-end view.",
@@ -245,10 +274,20 @@ const en: Messages = {
     title: "Technologies I work with.",
     intro:
       "My main focus is the React and TypeScript ecosystem. On the back-end and infrastructure side, I use what each project needs.",
+    tabsLabel: "Technology categories",
     groups: {
-      frontend: { title: "Front-end", summary: "Fast, accessible and responsive interfaces." },
-      backend: { title: "Back-end", summary: "REST APIs, authentication and business rules." },
+      frontend: {
+        tab: "Front-end",
+        title: "Front-end",
+        summary: "Fast, accessible and responsive interfaces.",
+      },
+      backend: {
+        tab: "Back-end",
+        title: "Back-end",
+        summary: "REST APIs, authentication and business rules.",
+      },
       delivery: {
+        tab: "Data",
         title: "Data and delivery",
         summary: "Relational databases, containers and edge deployment.",
       },
@@ -262,6 +301,13 @@ const en: Messages = {
     viewProject: "View project",
     viewCode: "Code",
     stackLabel: "Technologies used",
+    readMore: "Read more",
+    readLess: "Show less",
+    expandStackAria: "Show all technologies for",
+    zoomShot: "Zoom",
+    zoomAria: "Zoom screenshot of",
+    closePreview: "Close preview",
+    panHint: "Swipe sideways to explore the full screen",
     entries: {
       "pulso-tv": {
         category: "Content and streaming",

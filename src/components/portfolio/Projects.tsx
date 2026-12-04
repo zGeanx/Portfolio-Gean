@@ -146,7 +146,9 @@ function ProjectCase({
               className="project-shot project-shot-mobile block w-full overflow-hidden rounded-md border border-border bg-surface text-left md:hidden"
             >
               <span className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
-                <span className="truncate">{project.demo ? hostname(project.demo) : project.name}</span>
+                <span className="truncate">
+                  {project.demo ? hostname(project.demo) : project.name}
+                </span>
                 <span className="inline-flex shrink-0 items-center gap-1 text-foreground/80">
                   <Maximize2 className="h-3 w-3" aria-hidden />
                   {labels.zoomShot}
@@ -161,7 +163,10 @@ function ProjectCase({
                     height={600}
                     loading="lazy"
                     decoding="async"
-                    className={cn("h-full w-full object-cover object-top", mobileShotCrop[project.id])}
+                    className={cn(
+                      "h-full w-full object-cover object-top",
+                      mobileShotCrop[project.id],
+                    )}
                   />
                 </span>
               </span>

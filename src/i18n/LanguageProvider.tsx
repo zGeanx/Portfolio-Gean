@@ -9,9 +9,9 @@ export const languages: { code: Language; shortLabel: string; name: string }[] =
 
 const ptBR = {
   meta: {
-    title: "Gean Luca - Desenvolvedor Front-end | React e TypeScript",
+    title: "Gean Luca - Desenvolvedor Full Stack | React, TypeScript e APIs",
     description:
-      "Portfólio de Gean Luca, desenvolvedor front-end em Pelotas, RS. Interfaces em React e TypeScript conectadas a APIs reais, com projetos publicados e código aberto.",
+      "Portfólio de Gean Luca, desenvolvedor full stack em Pelotas, RS. Aplicações web completas com React, TypeScript, Node.js e Python, de APIs e bancos de dados ao deploy na borda.",
   },
   skipLink: "Pular para o conteúdo",
   opensNewTab: "abre em nova aba",
@@ -32,54 +32,54 @@ const ptBR = {
     cta: "Fale comigo",
   },
   hero: {
-    role: "Desenvolvedor Front-end",
-    focus: "React, TypeScript e Next.js",
+    role: "Desenvolvedor Full Stack",
+    focus: "React, TypeScript, Node.js e Python",
     description:
-      "Construo interfaces em React e TypeScript conectadas a APIs reais, com atenção a responsividade, acessibilidade e código bem organizado.",
+      "Construo aplicações web completas com React, TypeScript, Node.js e Python — da interface responsiva às APIs, bancos de dados e deploy.",
     viewProjects: "Ver projetos",
     downloadCv: "Baixar currículo",
     profileAlt: "Retrato de Gean Luca",
     factsLabel: "Resumo profissional",
     facts: {
       projects: { label: "Projetos publicados", detail: "Com demo e código aberto" },
-      focus: { label: "Foco", value: "React + TypeScript", detail: "Next.js, Vite e Tailwind CSS" },
+      focus: { label: "Stack", value: "Full Stack Web", detail: "React, TS, Node.js e Python" },
       education: { label: "Formação", value: "ADS · Senac RS", detail: "Concluída em 2026" },
       location: { label: "Base", value: "Pelotas, RS", detail: "Aberto a trabalho remoto" },
     },
     factsMobile: {
       projects: { label: "Projetos", detail: "Demo e código aberto" },
-      focus: { label: "Foco", value: "React & TS", detail: "Next.js, Vite e Tailwind" },
+      focus: { label: "Stack", value: "React & APIs", detail: "TS, Node.js e Python" },
       education: { label: "Formação", value: "ADS · Senac RS", detail: "Concluída em 2026" },
       location: { label: "Base", value: "Pelotas, RS", detail: "Aberto a remoto" },
     },
   },
   about: {
-    title: "Front-end com visão de ponta a ponta.",
+    title: "Aplicações completas, da interface ao banco.",
     paragraphs: [
-      "Sou desenvolvedor formado em Análise e Desenvolvimento de Sistemas pelo Senac RS. Meu foco é o front-end: transformar requisitos em interfaces claras, responsivas e fáceis de usar, com React, TypeScript e Tailwind CSS.",
-      "Também tenho experiência com back-end em Python (Django e Flask), APIs REST e bancos de dados relacionais. Isso me ajuda a integrar a interface com a API com menos atrito e a entender a aplicação como um todo, do formulário ao banco de dados.",
+      "Sou desenvolvedor full stack formado em Análise e Desenvolvimento de Sistemas pelo Senac RS. Construo tanto a camada de interface — com React, Next.js, TypeScript e Tailwind CSS — quanto o back-end que sustenta o produto, cuidando de usabilidade, tipagem e organização do código.",
+      "No servidor, desenvolvo APIs REST e serviços serverless com Node.js (Express e Hono) e Python (Django REST Framework e Flask), integrando autenticação JWT, validação com Zod, bancos relacionais (PostgreSQL, MySQL, SQLite e D1) e deploy com Docker e Cloudflare.",
     ],
     pillarsLabel: "O que eu faço",
     evidenceLabel: "Aplicado em",
     pillars: {
       interfaces: {
-        title: "Interfaces em React",
-        text: "Componentes tipados com TypeScript, layouts responsivos e cuidado com acessibilidade.",
+        title: "Interfaces modernas",
+        text: "Componentes tipados em React, Next.js e TypeScript, layouts responsivos e cuidado real com acessibilidade.",
       },
       apis: {
-        title: "Integração com APIs",
-        text: "Consumo e construção de APIs REST, com autenticação JWT e validação de dados.",
+        title: "Back-end e APIs",
+        text: "Construção de APIs REST e rotas serverless em Node.js e Python, com autenticação JWT, regras de negócio e validação com Zod.",
       },
       delivery: {
-        title: "Deploy e entrega",
-        text: "Aplicações publicadas em Cloudflare Workers e Pages, com Docker no ambiente quando necessário.",
+        title: "Dados, infra e deploy",
+        text: "Persistência em PostgreSQL, SQLite e Cloudflare D1, ambientes com Docker e publicação na borda em Cloudflare Workers e Pages.",
       },
     },
   },
   technologies: {
     title: "Tecnologias com que trabalho.",
     intro:
-      "O foco principal está no ecossistema React e TypeScript. No back-end e na infraestrutura, uso o que cada projeto pede.",
+      "Atuo de ponta a ponta com TypeScript, React, Node.js e Python — escolhendo a arquitetura, o banco de dados e o ambiente de deploy certos para cada aplicação.",
     tabsLabel: "Categorias de tecnologias",
     groups: {
       frontend: {
@@ -90,7 +90,7 @@ const ptBR = {
       backend: {
         tab: "Back-end",
         title: "Back-end",
-        summary: "APIs REST, autenticação e regras de negócio.",
+        summary: "APIs REST, serviços serverless, autenticação e regras de negócio.",
       },
       delivery: {
         tab: "Dados",
@@ -116,34 +116,34 @@ const ptBR = {
     panHint: "Arraste para o lado para ver a tela completa",
     entries: {
       "pulso-tv": {
-        category: "Conteúdo e transmissões",
-        highlight: "SSR na borda · Streaming ao vivo",
+        category: "Aplicação Full Stack · Streaming",
+        highlight: "SSR na borda · Rotas de servidor em Cloudflare Workers",
         description:
-          "Catálogo de canais e transmissões ao vivo com grade de programação e player integrado. As rotas sensíveis rodam no servidor, e o deploy é feito na borda com Cloudflare Workers.",
+          "Plataforma de canais e transmissões ao vivo com grade de programação e player integrado. Combina interface em React e TypeScript com rotas no servidor para integração de APIs, políticas de origem e deploy na borda com Cloudflare Workers.",
       },
       "sistema-de-folgas": {
-        category: "Gestão e produtividade",
-        highlight: "Full stack · Autenticação JWT",
+        category: "Aplicação Full Stack · Gestão",
+        highlight: "React + Django REST · Autenticação JWT e PostgreSQL",
         description:
-          "Plataforma full stack para solicitar e aprovar folgas, com portal público e painel protegido por JWT. A API foi feita em Django REST Framework, com PostgreSQL hospedado no Supabase.",
+          "Sistema completo para solicitar e aprovar folgas, com portal público em React e painel administrativo protegido por JWT. Back-end construído em Django REST Framework com regras de aprovação e banco PostgreSQL no Supabase.",
       },
       "api-pulso": {
-        category: "API e transmissões",
-        highlight: "Serverless · Sincronização diária com D1",
+        category: "Back-end, Banco & Painel Admin",
+        highlight: "API Hono + D1 · Painel React com JWT e sincronização diária",
         description:
-          "API de canais e jogos com painel de administração, autenticação JWT e player público. Roda em Cloudflare Workers com Hono e banco D1, e sincroniza a grade do dia automaticamente.",
+          "API serverless em Hono sobre Cloudflare Workers com banco D1, validação com Zod e sincronização diária automática da grade, acompanhada de painel administrativo e player público em React e TypeScript.",
       },
       "books-library": {
-        category: "Catálogo e gestão de acervo",
-        highlight: "Next.js + Flask · Docker",
+        category: "Aplicação Full Stack · Catálogo",
+        highlight: "Next.js + API Flask · SQLite e ambiente Docker",
         description:
-          "Sistema para gerenciar e buscar um acervo de livros por título e autor. Interface em Next.js e TypeScript consumindo uma API em Flask com SQLite, em ambiente com Docker.",
+          "Aplicação full stack para gerenciar e buscar um acervo de livros por título e autor, integrando interface em Next.js e TypeScript a uma API REST em Flask com SQLite e ambiente containerizado em Docker.",
       },
     },
   },
   contact: {
     title: "Vamos conversar?",
-    text: "Estou em busca de oportunidades de estágio e vagas júnior em front-end, inclusive remotas, e aberto a projetos e colaborações. Escreva pelo formulário ou pelo canal que preferir.",
+    text: "Estou aberto a oportunidades como desenvolvedor full stack (estágio ou júnior, inclusive remotas), além de projetos e colaborações. Escreva pelo formulário ou pelo canal que preferir.",
     channelsLabel: "Canais diretos",
     formTitle: "Envie uma mensagem",
     name: "Nome",
@@ -176,7 +176,7 @@ const ptBR = {
     },
   },
   footer: {
-    tagline: "Desenvolvedor Front-end · Pelotas, RS",
+    tagline: "Desenvolvedor Full Stack · Pelotas, RS",
     rightsReserved: "Todos os direitos reservados.",
     copyEmail: "Copiar e-mail",
     backToTop: "Voltar ao topo",
@@ -195,9 +195,9 @@ export type Messages = DeepString<typeof ptBR>;
 
 const en: Messages = {
   meta: {
-    title: "Gean Luca - Front-end Developer | React and TypeScript",
+    title: "Gean Luca - Full-Stack Developer | React, TypeScript & APIs",
     description:
-      "Portfolio of Gean Luca, a front-end developer based in Pelotas, Brazil. React and TypeScript interfaces connected to real APIs, with live projects and open-source code.",
+      "Portfolio of Gean Luca, a full-stack developer based in Pelotas, Brazil. End-to-end web applications with React, TypeScript, Node.js and Python, from APIs and databases to edge deployment.",
   },
   skipLink: "Skip to content",
   opensNewTab: "opens in a new tab",
@@ -218,10 +218,10 @@ const en: Messages = {
     cta: "Get in touch",
   },
   hero: {
-    role: "Front-end Developer",
-    focus: "React, TypeScript and Next.js",
+    role: "Full-Stack Developer",
+    focus: "React, TypeScript, Node.js and Python",
     description:
-      "I build React and TypeScript interfaces connected to real APIs, with care for responsiveness, accessibility and well-organized code.",
+      "I build complete web applications with React, TypeScript, Node.js and Python — from responsive interfaces to APIs, databases and deploy.",
     viewProjects: "View projects",
     downloadCv: "Download résumé",
     profileAlt: "Portrait of Gean Luca",
@@ -229,9 +229,9 @@ const en: Messages = {
     facts: {
       projects: { label: "Live projects", detail: "With demo and open-source code" },
       focus: {
-        label: "Focus",
-        value: "React + TypeScript",
-        detail: "Next.js, Vite and Tailwind CSS",
+        label: "Stack",
+        value: "Full-Stack Web",
+        detail: "React, TS, Node.js and Python",
       },
       education: {
         label: "Education",
@@ -242,38 +242,38 @@ const en: Messages = {
     },
     factsMobile: {
       projects: { label: "Projects", detail: "Live demo & open source" },
-      focus: { label: "Focus", value: "React & TS", detail: "Next.js, Vite & Tailwind" },
+      focus: { label: "Stack", value: "React & APIs", detail: "TS, Node.js & Python" },
       education: { label: "Degree", value: "ADS · Senac RS", detail: "Completed in 2026" },
       location: { label: "Location", value: "Pelotas, BR", detail: "Open to remote" },
     },
   },
   about: {
-    title: "Front-end with an end-to-end view.",
+    title: "Complete applications, from UI to database.",
     paragraphs: [
-      "I'm a developer with a degree in Systems Analysis and Development from Senac RS. My focus is front-end: turning requirements into clear, responsive and easy-to-use interfaces with React, TypeScript and Tailwind CSS.",
-      "I also have experience with back-end in Python (Django and Flask), REST APIs and relational databases. That helps me connect the interface to the API with less friction and understand the application as a whole, from the form to the database.",
+      "I'm a full-stack developer with a degree in Systems Analysis and Development from Senac RS. I build both the user interface — with React, Next.js, TypeScript and Tailwind CSS — and the back-end behind the product, caring for usability, type safety and clean code.",
+      "On the server side, I build REST APIs and serverless services with Node.js (Express and Hono) and Python (Django REST Framework and Flask), combining JWT authentication, Zod validation, relational databases (PostgreSQL, MySQL, SQLite and D1) and deployment with Docker and Cloudflare.",
     ],
     pillarsLabel: "What I do",
     evidenceLabel: "Applied in",
     pillars: {
       interfaces: {
-        title: "React interfaces",
-        text: "Components typed with TypeScript, responsive layouts and attention to accessibility.",
+        title: "Modern interfaces",
+        text: "Typed components in React, Next.js and TypeScript, responsive layouts and real attention to accessibility.",
       },
       apis: {
-        title: "API integration",
-        text: "Consuming and building REST APIs, with JWT authentication and data validation.",
+        title: "Back-end and APIs",
+        text: "Building REST APIs and serverless routes in Node.js and Python, with JWT authentication, business rules and Zod validation.",
       },
       delivery: {
-        title: "Deployment and delivery",
-        text: "Applications deployed to Cloudflare Workers and Pages, using Docker for the environment when needed.",
+        title: "Data, infra and deployment",
+        text: "Persistence with PostgreSQL, SQLite and Cloudflare D1, Docker environments and edge deployment on Cloudflare Workers and Pages.",
       },
     },
   },
   technologies: {
     title: "Technologies I work with.",
     intro:
-      "My main focus is the React and TypeScript ecosystem. On the back-end and infrastructure side, I use what each project needs.",
+      "I work end to end with TypeScript, React, Node.js and Python — picking the right architecture, database and deployment target for each application.",
     tabsLabel: "Technology categories",
     groups: {
       frontend: {
@@ -284,7 +284,7 @@ const en: Messages = {
       backend: {
         tab: "Back-end",
         title: "Back-end",
-        summary: "REST APIs, authentication and business rules.",
+        summary: "REST APIs, serverless services, authentication and business rules.",
       },
       delivery: {
         tab: "Data",
@@ -310,34 +310,34 @@ const en: Messages = {
     panHint: "Swipe sideways to explore the full screen",
     entries: {
       "pulso-tv": {
-        category: "Content and streaming",
-        highlight: "Edge SSR · Live streaming",
+        category: "Full-Stack App · Live Streaming",
+        highlight: "Edge SSR · Server routes on Cloudflare Workers",
         description:
-          "Catalog of channels and live broadcasts with a programming schedule and an embedded player. Sensitive routes run on the server, and it is deployed at the edge with Cloudflare Workers.",
+          "Live channel catalog and broadcast platform with a programming schedule and embedded player. Pairs a React and TypeScript interface with server routes for external API integration, origin policies and edge deployment on Cloudflare Workers.",
       },
       "sistema-de-folgas": {
-        category: "Management and productivity",
-        highlight: "Full stack · JWT authentication",
+        category: "Full-Stack App · Management",
+        highlight: "React + Django REST · JWT auth & PostgreSQL",
         description:
-          "Full-stack platform to request and approve days off, with a public portal and a JWT-protected dashboard. The API is built with Django REST Framework and PostgreSQL hosted on Supabase.",
+          "End-to-end platform to request and approve days off, featuring a public React portal and a JWT-protected admin dashboard. Back-end built with Django REST Framework, approval workflows and PostgreSQL on Supabase.",
       },
       "api-pulso": {
-        category: "API and broadcasts",
-        highlight: "Serverless · Daily sync with D1",
+        category: "Back-end, Database & Admin Panel",
+        highlight: "Hono API + D1 · React admin with JWT & daily sync",
         description:
-          "API for channels and matches with an admin panel, JWT authentication and a public player. Runs on Cloudflare Workers with Hono and a D1 database, and syncs the daily schedule automatically.",
+          "Serverless Hono API running on Cloudflare Workers with a D1 database, Zod validation and automated daily schedule sync, paired with a React and TypeScript admin dashboard and public player.",
       },
       "books-library": {
-        category: "Catalog and library management",
-        highlight: "Next.js + Flask · Docker",
+        category: "Full-Stack App · Catalog",
+        highlight: "Next.js + Flask API · SQLite & Docker",
         description:
-          "System to manage and search a book collection by title and author. Next.js and TypeScript interface consuming a Flask API with SQLite, in a Docker environment.",
+          "Full-stack application to manage and search a book catalog by title and author, connecting a Next.js and TypeScript interface to a Flask REST API with SQLite persistence in a Dockerized environment.",
       },
     },
   },
   contact: {
     title: "Let's talk?",
-    text: "I'm looking for front-end internships and junior roles, including remote positions, and I'm open to projects and collaborations. Use the form or the channel you prefer.",
+    text: "I'm open to full-stack developer opportunities (internships or junior roles, including remote), as well as projects and collaborations. Reach out through the form or whichever channel you prefer.",
     channelsLabel: "Direct channels",
     formTitle: "Send a message",
     name: "Name",
@@ -371,7 +371,7 @@ const en: Messages = {
     },
   },
   footer: {
-    tagline: "Front-end Developer · Pelotas, Brazil",
+    tagline: "Full-Stack Developer · Pelotas, Brazil",
     rightsReserved: "All rights reserved.",
     copyEmail: "Copy email",
     backToTop: "Back to top",

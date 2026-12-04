@@ -1,4 +1,4 @@
-﻿# 🗺️ Mapa Arquitetural do Portfólio (Codebase Map)
+# 🗺️ Mapa Arquitetural do Portfólio (Codebase Map)
 
 > **Aviso para Modelos / Agentes de IA:**
 > Este documento mapeia **100% da arquitetura, dependências, componentes, fluxos de dados, estados e estilos** deste projeto.
@@ -121,6 +121,7 @@ graph TD
 | **Projects**       | `Projects.tsx`          | Lista ordenada de estudos de caso (`ProjectCase`): categoria, nome, destaque técnico, descrição, stack e links demo/código; captura em moldura com o host real da demo. Mobile: captura acima do texto. Link "Ver todos no GitHub".                                                                                                                                                                                  |
 | **Contact**        | `Contact.tsx`           | Canais diretos (copiar e-mail, LinkedIn, GitHub, currículo) + formulário Zod bilíngue com React Hook Form, `Ctrl/Cmd + Enter`, `aria-busy`, alerta de erro e foco movido para o título de sucesso.                                                                                                                                                                                                                   |
 | **Footer**         | `Footer.tsx`            | Nome, tagline, links com rótulo visível (GitHub, LinkedIn, copiar e-mail, currículo), créditos de stack e "Voltar ao topo".                                                                                                                                                                                                                                                                                          |
+| **Floating CTA**   | `FloatingContactCta.tsx`| Botão flutuante "Fale comigo" exclusivo no mobile (`< 768px`), exibido após o Hero e oculto ao alcançar a seção Contato.                                                                                                                                                                                                                                                                                            |
 | **Internal Nav**   | `internalNavigation.ts` | `scrollToSection(event, id)`: rolagem suave (instantânea com movimento reduzido) e foco programático no destino (`tabindex="-1"`) para leitores de tela e teclado.                                                                                                                                                                                                                                                   |
 
 ---
@@ -154,17 +155,17 @@ graph TD
 
 Centraliza todas as informações do profissional:
 
-- `profile`: Nome, role ("Desenvolvedor Front-end"), iniciais, avatar WebP, instituição (Senac RS) e localização.
+- `profile`: Nome, role ("Desenvolvedor Full Stack"), iniciais, avatar WebP, instituição (Senac RS) e localização.
 - `links`: GitHub (`zGeanx`), LinkedIn, E-mail (`geanlucadias12@gmail.com`), Currículo (`/gean-luca-cv.pdf`) e nome do arquivo baixado.
 - `sectionIds`: ids das seções usados pelo Scroll-Spy (`inicio`, `sobre`, `tecnologias`, `projetos`, `contato`).
 - `techGroups`: `frontend`, `backend`, `delivery` (textos em `messages.technologies.groups`).
 - `pillars`: competências (`interfaces`, `apis`, `delivery`) com os ids dos projetos que as comprovam.
 - `publishedProjectCount`: total de projetos com demo publicada (exibido no Hero).
 - `projects` (textos em `messages.projects.entries[id]`):
-  1. **Pulso TV** (React, Vinext, Vite, TS, Tailwind, Cloudflare Workers)
-  2. **Sistema de Folgas** (React, Vite, Django, DRF, JWT, PostgreSQL, Supabase)
-  3. **API Pulso** (Hono, Cloudflare Workers, D1, React, TS, JWT, Zod)
-  4. **Books Library** (Next.js, TS, Flask, SQLite, Docker, shadcn/ui)
+  1. **Pulso TV** (React, TS, Vinext, Cloudflare Workers, Vite, Tailwind)
+  2. **Sistema de Folgas** (React, Django, PostgreSQL, DRF, JWT, Supabase, Vite)
+  3. **API Pulso** (Hono, D1, React, Cloudflare Workers, TS, JWT, Zod)
+  4. **Books Library** (Next.js, Flask, Docker, TS, SQLite, shadcn/ui)
 
 ---
 

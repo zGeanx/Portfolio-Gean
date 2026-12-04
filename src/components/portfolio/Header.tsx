@@ -239,118 +239,41 @@ export function Header() {
           headerHidden && !open && "max-md:-translate-y-full",
         )}
       >
-      <div className="shell flex h-16 items-center justify-between gap-6">
-        <a
-          href="#inicio"
-          onClick={(event) => navigate(event, "inicio")}
-          translate="no"
-          className="group inline-flex min-h-11 items-center gap-2.5"
-        >
-          <span
-            aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-sm bg-foreground font-mono text-[11px] font-medium tracking-wider text-background transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"
-          >
-            {profile.initials}
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight">{profile.brand}</span>
-        </a>
-
-        <nav aria-label={messages.header.navLabel} className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-1">
-            {desktopNav.map((id) => {
-              const isActive = activeSection === id;
-              return (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={isActive ? "location" : undefined}
-                    onClick={(event) => navigate(event, id)}
-                    className={cn(
-                      "relative inline-flex min-h-11 items-center px-3 text-sm transition-colors duration-150",
-                      "after:absolute after:inset-x-3 after:bottom-2.5 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-300 after:ease-out",
-                      isActive
-                        ? "text-foreground after:scale-x-100"
-                        : "text-muted-foreground after:scale-x-0 hover:text-foreground",
-                    )}
-                  >
-                    {messages.header.nav[id]}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <LanguageToggle />
-          <ThemeToggle />
+        <div className="shell flex h-16 items-center justify-between gap-6">
           <a
-            href="#contato"
-            aria-current={activeSection === "contato" ? "location" : undefined}
-            onClick={(event) => navigate(event, "contato")}
-            className={buttonClasses("primary", "sm", "ml-2 min-h-9 px-3.5")}
+            href="#inicio"
+            onClick={(event) => navigate(event, "inicio")}
+            translate="no"
+            className="group inline-flex min-h-11 items-center gap-2.5"
           >
-            {messages.header.cta}
+            <span
+              aria-hidden
+              className="grid h-8 w-8 place-items-center rounded-sm bg-foreground font-mono text-[11px] font-medium tracking-wider text-background transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"
+            >
+              {profile.initials}
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight">{profile.brand}</span>
           </a>
-        </div>
 
-        <button
-          ref={menuButton}
-          type="button"
-          onClick={() => (open ? closeMenu() : openMenu())}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? messages.header.closeMenu : messages.header.openMenu}
-          className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center text-foreground transition-transform duration-150 active:scale-95 md:hidden"
-        >
-          <span className="icon-swap" aria-hidden>
-            <Menu className="h-5 w-5" data-active={!open} />
-            <X className="h-5 w-5" data-active={open} />
-          </span>
-        </button>
-      </div>
-
-      {menuRendered && (
-        <div
-          id="mobile-nav"
-          data-state={menuClosing ? "closing" : "open"}
-          className="mobile-nav-panel absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-100%)] min-h-[calc(100dvh-var(--header-height))] flex-col justify-between overflow-y-auto overscroll-contain bg-background pb-[max(1rem,env(safe-area-inset-bottom,0px))] md:hidden"
-        >
-          <nav aria-label={messages.header.navLabel}>
-            <ul className="shell flex flex-col py-3">
-              {mobileNav.map((id, index) => {
+          <nav aria-label={messages.header.navLabel} className="ml-auto hidden md:block">
+            <ul className="flex items-center gap-1">
+              {desktopNav.map((id) => {
                 const isActive = activeSection === id;
                 return (
-                  <li
-                    key={id}
-                    style={{ "--stagger-delay": `${index * 35}ms` } as CSSProperties}
-                    className="mobile-stagger-item border-b border-border"
-                  >
+                  <li key={id}>
                     <a
-                      ref={index === 0 ? firstMobileLink : undefined}
                       href={`#${id}`}
                       aria-current={isActive ? "location" : undefined}
                       onClick={(event) => navigate(event, id)}
                       className={cn(
-                        "tappable-mobile flex min-h-15 items-center justify-between gap-4 py-3 text-2xl font-semibold tracking-tight transition-colors active:text-primary",
-                        isActive ? "text-primary" : "text-foreground",
+                        "relative inline-flex min-h-11 items-center px-3 text-sm transition-colors duration-150",
+                        "after:absolute after:inset-x-3 after:bottom-2.5 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-300 after:ease-out",
+                        isActive
+                          ? "text-foreground after:scale-x-100"
+                          : "text-muted-foreground after:scale-x-0 hover:text-foreground",
                       )}
                     >
-                      <span className="inline-flex items-center gap-3">
-                        {isActive && (
-                          <span aria-hidden className="h-5 w-0.5 shrink-0 rounded-full bg-primary" />
-                        )}
-                        {messages.header.nav[id]}
-                      </span>
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "font-mono text-xs font-medium",
-                          isActive ? "text-primary" : "text-muted-foreground",
-                        )}
-                      >
-                        0{index + 1}
-                      </span>
+                      {messages.header.nav[id]}
                     </a>
                   </li>
                 );
@@ -358,17 +281,97 @@ export function Header() {
             </ul>
           </nav>
 
-          <div aria-hidden onClick={() => closeMenu()} className="min-h-8 flex-1" />
-
-          <div
-            style={{ "--stagger-delay": "140ms" } as CSSProperties}
-            className="mobile-stagger-item shell flex items-center justify-between gap-4 border-t border-border py-4"
-          >
-            <LanguageToggle large />
-            <ThemeToggle large />
+          <div className="hidden items-center gap-2 md:flex">
+            <LanguageToggle />
+            <ThemeToggle />
+            <a
+              href="#contato"
+              aria-current={activeSection === "contato" ? "location" : undefined}
+              onClick={(event) => navigate(event, "contato")}
+              className={buttonClasses("primary", "sm", "ml-2 min-h-9 px-3.5")}
+            >
+              {messages.header.cta}
+            </a>
           </div>
+
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => (open ? closeMenu() : openMenu())}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? messages.header.closeMenu : messages.header.openMenu}
+            className="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center text-foreground transition-transform duration-150 active:scale-95 md:hidden"
+          >
+            <span className="icon-swap" aria-hidden>
+              <Menu className="h-5 w-5" data-active={!open} />
+              <X className="h-5 w-5" data-active={open} />
+            </span>
+          </button>
         </div>
-      )}
+
+        {menuRendered && (
+          <div
+            id="mobile-nav"
+            data-state={menuClosing ? "closing" : "open"}
+            className="mobile-nav-panel absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-100%)] min-h-[calc(100dvh-var(--header-height))] flex-col justify-between overflow-y-auto overscroll-contain bg-background pb-[max(1rem,env(safe-area-inset-bottom,0px))] md:hidden"
+          >
+            <nav aria-label={messages.header.navLabel}>
+              <ul className="shell flex flex-col py-3">
+                {mobileNav.map((id, index) => {
+                  const isActive = activeSection === id;
+                  return (
+                    <li
+                      key={id}
+                      style={{ "--stagger-delay": `${index * 35}ms` } as CSSProperties}
+                      className="mobile-stagger-item border-b border-border"
+                    >
+                      <a
+                        ref={index === 0 ? firstMobileLink : undefined}
+                        href={`#${id}`}
+                        aria-current={isActive ? "location" : undefined}
+                        onClick={(event) => navigate(event, id)}
+                        className={cn(
+                          "tappable-mobile flex min-h-15 items-center justify-between gap-4 py-3 text-2xl font-semibold tracking-tight transition-colors active:text-primary",
+                          isActive ? "text-primary" : "text-foreground",
+                        )}
+                      >
+                        <span className="inline-flex items-center gap-3">
+                          {isActive && (
+                            <span
+                              aria-hidden
+                              className="h-5 w-0.5 shrink-0 rounded-full bg-primary"
+                            />
+                          )}
+                          {messages.header.nav[id]}
+                        </span>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "font-mono text-xs font-medium",
+                            isActive ? "text-primary" : "text-muted-foreground",
+                          )}
+                        >
+                          0{index + 1}
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div aria-hidden onClick={() => closeMenu()} className="min-h-8 flex-1" />
+
+            <div
+              style={{ "--stagger-delay": "140ms" } as CSSProperties}
+              className="mobile-stagger-item shell flex items-center justify-between gap-4 border-t border-border py-4"
+            >
+              <LanguageToggle large />
+              <ThemeToggle large />
+            </div>
+          </div>
+        )}
       </header>
     </>
   );

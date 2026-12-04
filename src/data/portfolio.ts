@@ -9,7 +9,7 @@ export const siteUrl = "https://geanluca.dev/";
 export const profile = {
   brand: "geanluca.dev",
   name: "Gean Luca",
-  role: "Desenvolvedor Front-end",
+  role: "Desenvolvedor Full Stack",
   initials: "GL",
   avatar: profileShot,
   institution: "Senac RS",
@@ -33,10 +33,10 @@ export const techGroups = [
     id: "frontend",
     items: [
       "React",
+      "TypeScript",
       "Next.js",
       "Vue.js",
       "Vinext",
-      "TypeScript",
       "Vite",
       "Tailwind CSS",
       "shadcn/ui",
@@ -44,7 +44,19 @@ export const techGroups = [
   },
   {
     id: "backend",
-    items: ["Python", "Django", "Django REST Framework", "Flask", "Java", "REST API", "JWT"],
+    items: [
+      "Node.js",
+      "Express",
+      "Hono",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "Flask",
+      "Java",
+      "REST API",
+      "JWT",
+      "Zod",
+    ],
   },
   {
     id: "delivery",
@@ -52,8 +64,9 @@ export const techGroups = [
       "PostgreSQL",
       "MySQL",
       "SQLite",
-      "Docker",
+      "Cloudflare D1",
       "Supabase",
+      "Docker",
       "Cloudflare Workers",
       "Cloudflare Pages",
       "Render",
@@ -77,7 +90,7 @@ export const projects: Project[] = [
   {
     id: "pulso-tv",
     name: "Pulso TV",
-    tech: ["React", "Vinext", "Vite", "TypeScript", "Tailwind CSS", "Cloudflare Workers"],
+    tech: ["React", "TypeScript", "Vinext", "Cloudflare Workers", "Vite", "Tailwind CSS"],
     demo: "https://www.pulso-tv.online/",
     repo: "https://github.com/zGeanx/pulso-tv/tree/v2",
     image: pulsoTvShot,
@@ -85,7 +98,7 @@ export const projects: Project[] = [
   {
     id: "sistema-de-folgas",
     name: "Sistema de Folgas",
-    tech: ["React", "Vite", "Django", "Django REST Framework", "JWT", "PostgreSQL", "Supabase"],
+    tech: ["React", "Django", "PostgreSQL", "Django REST Framework", "JWT", "Supabase", "Vite"],
     demo: "https://sistema-de-folgas.pages.dev",
     repo: "https://github.com/zGeanx/Sistema_De_Folgas",
     image: sistemaFolgasShot,
@@ -93,7 +106,7 @@ export const projects: Project[] = [
   {
     id: "api-pulso",
     name: "API Pulso",
-    tech: ["Hono", "Cloudflare Workers", "D1", "React", "TypeScript", "JWT", "Zod"],
+    tech: ["Hono", "D1", "React", "Cloudflare Workers", "TypeScript", "JWT", "Zod"],
     demo: "https://api.pulso-tv.online/",
     repo: "https://github.com/zGeanx/api",
     image: pulsoApiShot,
@@ -101,7 +114,7 @@ export const projects: Project[] = [
   {
     id: "books-library",
     name: "Books Library",
-    tech: ["Next.js", "TypeScript", "Flask", "SQLite", "Docker", "shadcn/ui"],
+    tech: ["Next.js", "Flask", "Docker", "TypeScript", "SQLite", "shadcn/ui"],
     demo: "https://books-library.geanlucadias12.workers.dev/",
     repo: "https://github.com/zGeanx/Books-Library",
     image: booksLibraryShot,
@@ -110,7 +123,7 @@ export const projects: Project[] = [
 
 export const pillars = [
   { id: "interfaces", projects: ["pulso-tv", "sistema-de-folgas", "books-library"] },
-  { id: "apis", projects: ["sistema-de-folgas", "api-pulso", "books-library"] },
+  { id: "apis", projects: ["api-pulso", "sistema-de-folgas", "books-library"] },
   { id: "delivery", projects: ["pulso-tv", "api-pulso", "sistema-de-folgas", "books-library"] },
 ] as const satisfies readonly { id: string; projects: readonly ProjectId[] }[];
 

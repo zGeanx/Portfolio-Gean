@@ -76,9 +76,7 @@ export function Technologies() {
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
                     "relative z-10 inline-flex min-h-11 items-center justify-center rounded-[2px] px-2 font-mono text-xs font-medium transition-colors duration-200",
-                    isActive
-                      ? "text-background"
-                      : "text-muted-foreground active:text-foreground",
+                    isActive ? "text-background" : "text-muted-foreground active:text-foreground",
                   )}
                 >
                   {technologies.groups[group.id].tab}

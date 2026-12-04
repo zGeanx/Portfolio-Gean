@@ -187,9 +187,7 @@ export function Contact() {
                   <FileDown className="h-4 w-4" aria-hidden />
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden />
                 </span>
-                <span className="mt-1.5 text-xs font-medium text-foreground">
-                  {contact.resume}
-                </span>
+                <span className="mt-1.5 text-xs font-medium text-foreground">{contact.resume}</span>
               </a>
             </div>
           </div>

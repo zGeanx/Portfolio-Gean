@@ -1,6 +1,6 @@
 # Portfólio — Gean Luca
 
-Portfólio profissional de Gean Luca, Desenvolvedor Frontend focado em criar aplicações web modernas, de alta performance e com ótima experiência de uso.
+Portfólio profissional de Gean Luca, Desenvolvedor Full Stack focado em construir aplicações web completas — de interfaces modernas em React e TypeScript a APIs, bancos de dados e deploy na borda.
 
 ## 🚀 Tecnologias
 

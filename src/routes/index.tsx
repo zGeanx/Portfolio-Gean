@@ -15,9 +15,9 @@ import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 
-const title = "Gean Luca - Desenvolvedor Front-end | React e TypeScript";
+const title = "Gean Luca - Desenvolvedor Full Stack | React, TypeScript e APIs";
 const description =
-  "Portfólio de Gean Luca, desenvolvedor front-end em Pelotas, RS. Interfaces em React e TypeScript conectadas a APIs reais, com projetos publicados e código aberto.";
+  "Portfólio de Gean Luca, desenvolvedor full stack em Pelotas, RS. Aplicações web completas com React, TypeScript, Node.js e Python, de APIs e bancos de dados ao deploy na borda.";
 const socialImage = new URL("/og-image.png", siteUrl).href;
 const socialImageAlt = `${profile.name}, ${profile.role}`;
 

@@ -1,18 +1,16 @@
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowDown,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Copy,
   FileDown,
   Github,
   Linkedin,
   Loader2,
   Mail,
-  RotateCcw,
   Send,
 } from "lucide-react";
 import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
@@ -21,30 +19,35 @@ import { useCopyEmail } from "@/hooks/useCopyEmail";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { createContactSchema, sendContactMessage, type ContactFormData } from "@/lib/contact";
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "./SectionHeading";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const channelRow =
-  "group flex min-h-15 w-full min-w-0 items-center gap-4 border-b border-border py-3 text-left transition-colors duration-150 md:min-h-[4.5rem] md:py-4";
+  "group/row flex min-h-16 w-full min-w-0 items-center gap-4 border-t border-abyss-border py-3 text-left transition-[border-color,transform] duration-150 active:scale-[0.99] hover:border-abyss-foreground";
 
-function ChannelContent({
+function Channel({
   icon: Icon,
   label,
   value,
+  action,
 }: {
   icon: ComponentType<{ className?: string }>;
   label: string;
   value: string;
+  action: ReactNode;
 }) {
   return (
     <>
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm border border-border text-muted-foreground transition-colors duration-150 group-hover:border-primary group-hover:text-primary">
-        <Icon className="h-4 w-4" aria-hidden />
-      </span>
+      <Icon className="h-5 w-5 shrink-0 text-abyss-muted" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="block font-mono text-xs text-muted-foreground">{label}</span>
-        <span className="mt-1 block truncate text-[15px] font-medium text-foreground">{value}</span>
+        <span className="block text-[0.9375rem] leading-snug text-abyss-muted">{label}</span>
+        <span className="block truncate leading-snug font-semibold">{value}</span>
+      </span>
+      <span
+        className="shrink-0 text-abyss-muted transition-[color,transform] duration-200 ease-out group-hover/row:text-abyss-foreground"
+        aria-hidden
+      >
+        {action}
       </span>
     </>
   );
@@ -52,11 +55,13 @@ function ChannelContent({
 
 const fieldClasses = (hasError: boolean) =>
   cn(
-    "w-full rounded-sm border bg-background px-3.5 text-base text-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/70 focus:outline-none focus-visible:outline-none disabled:opacity-60 md:text-[15px]",
+    "w-full rounded-xl border bg-abyss px-4 text-base text-abyss-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-abyss-muted/85 focus:outline-none focus-visible:outline-none disabled:opacity-60",
     hasError
-      ? "border-destructive focus:ring-2 focus:ring-destructive/40"
-      : "border-border-strong hover:border-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/30",
+      ? "border-alert focus:ring-3 focus:ring-alert/35"
+      : "border-border-strong hover:border-abyss-muted focus:border-signal focus:ring-3 focus:ring-signal/35",
   );
+
+const errorText = "text-[0.9375rem] text-alert";
 
 export function Contact() {
   const { messages } = useLanguage();
@@ -110,111 +115,38 @@ export function Contact() {
   const isSubmitting = formStatus === "submitting";
 
   return (
-    <section id="contato" aria-labelledby="contato-title">
-      <div className="shell section-y grid gap-7 md:gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <SectionHeading id="contato-title" title={contact.title} intro={contact.text} />
+    <section
+      id="contato"
+      aria-labelledby="contato-title"
+      className="on-abyss relative bg-abyss text-abyss-foreground"
+    >
+      <div className="shell grid gap-10 pt-8 pb-16 md:pt-14 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+        <div>
+          <h2 id="contato-title" className="section-title md:text-[clamp(3rem,5.4vw,5rem)]">
+            {contact.title}
+          </h2>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-pretty text-abyss-muted">
+            {contact.text}
+          </p>
 
-          <h3 data-reveal="" className="mt-5 text-lg font-semibold tracking-tight md:mt-12">
-            {contact.channelsLabel}
-          </h3>
-
-          <div data-reveal="" className="mt-3 space-y-2 md:hidden">
-            <button
-              type="button"
-              onClick={copyEmail}
-              aria-label={`${contact.email} ${links.email}, ${contact.copyAria}`}
-              className="group flex min-h-13 w-full items-center gap-3 rounded-sm border border-border bg-surface px-3.5 py-2.5 text-left transition-transform duration-150 active:scale-[0.98]"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm border border-border text-muted-foreground">
-                <Mail className="h-4 w-4" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-mono text-[11px] text-muted-foreground">
-                  {contact.email}
-                </span>
-                <span className="block truncate text-sm font-medium text-foreground">
-                  {links.email}
-                </span>
-              </span>
-              <span className="relative h-4 w-4 shrink-0 text-muted-foreground" aria-hidden>
-                <Copy
-                  className={cn(
-                    "absolute inset-0 h-4 w-4 transition-[transform,opacity] duration-200 ease-out",
-                    copied ? "scale-75 opacity-0" : "scale-100 opacity-100",
-                  )}
-                />
-                <Check
-                  className={cn(
-                    "absolute inset-0 h-4 w-4 text-success transition-[transform,opacity] duration-200 ease-out",
-                    copied ? "scale-100 opacity-100" : "scale-75 opacity-0",
-                  )}
-                />
-              </span>
-            </button>
-
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { label: "LinkedIn", icon: Linkedin, href: links.linkedin },
-                { label: "GitHub", icon: Github, href: links.github },
-              ].map((channel) => {
-                const ChannelIcon = channel.icon;
-                return (
-                  <a
-                    key={channel.label}
-                    href={channel.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="flex min-h-13 flex-col justify-between rounded-sm border border-border bg-surface p-2.5 transition-transform duration-150 active:scale-[0.98]"
-                  >
-                    <span className="flex items-center justify-between text-muted-foreground">
-                      <ChannelIcon className="h-4 w-4" aria-hidden />
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                    </span>
-                    <span className="mt-1.5 text-xs font-medium text-foreground">
-                      {channel.label}
-                    </span>
-                    <span className="sr-only">({messages.opensNewTab})</span>
-                  </a>
-                );
-              })}
-              <a
-                href={links.resume}
-                download={links.resumeFileName}
-                className="flex min-h-13 flex-col justify-between rounded-sm border border-border bg-surface p-2.5 transition-transform duration-150 active:scale-[0.98]"
-              >
-                <span className="flex items-center justify-between text-muted-foreground">
-                  <FileDown className="h-4 w-4" aria-hidden />
-                  <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                </span>
-                <span className="mt-1.5 text-xs font-medium text-foreground">{contact.resume}</span>
-              </a>
-            </div>
-          </div>
-
-          <ul data-reveal="" className="mt-4 hidden border-t border-border md:block">
+          <h3 className="sr-only">{contact.channelsLabel}</h3>
+          <ul className="mt-8 border-b border-abyss-border md:mt-11">
             <li>
-              <button
-                type="button"
-                onClick={copyEmail}
-                aria-label={`${contact.email} ${links.email}, ${contact.copyAria}`}
-                className={channelRow}
-              >
-                <ChannelContent icon={Mail} label={contact.email} value={links.email} />
-                <span className="relative h-4 w-4 shrink-0 text-muted-foreground" aria-hidden>
-                  <Copy
-                    className={cn(
-                      "absolute inset-0 h-4 w-4 transition-[transform,opacity] duration-200 ease-out group-hover:text-foreground",
-                      copied ? "scale-75 opacity-0" : "scale-100 opacity-100",
-                    )}
-                  />
-                  <Check
-                    className={cn(
-                      "absolute inset-0 h-4 w-4 text-success transition-[transform,opacity] duration-200 ease-out",
-                      copied ? "scale-100 opacity-100" : "scale-75 opacity-0",
-                    )}
-                  />
-                </span>
+              <button type="button" onClick={copyEmail} className={channelRow}>
+                <Channel
+                  icon={Mail}
+                  label={contact.email}
+                  value={links.email}
+                  action={
+                    <>
+                      <span className="sr-only">{contact.copyAria}</span>
+                      <span className="icon-swap">
+                        <Copy data-active={!copied} />
+                        <Check data-active={copied} className="text-signal" />
+                      </span>
+                    </>
+                  }
+                />
               </button>
             </li>
             {[
@@ -228,212 +160,212 @@ export function Contact() {
                   rel="noreferrer noopener"
                   className={channelRow}
                 >
-                  <ChannelContent icon={channel.icon} label={channel.label} value={channel.value} />
-                  <span className="sr-only">({messages.opensNewTab})</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
-                    aria-hidden
+                  <Channel
+                    icon={channel.icon}
+                    label={channel.label}
+                    value={channel.value}
+                    action={
+                      <ArrowUpRight className="h-[1.125rem] w-[1.125rem] transition-transform duration-200 ease-out group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5" />
+                    }
                   />
+                  <span className="sr-only">({messages.opensNewTab})</span>
                 </a>
               </li>
             ))}
             <li>
               <a href={links.resume} download={links.resumeFileName} className={channelRow}>
-                <ChannelContent
+                <Channel
                   icon={FileDown}
                   label={contact.resume}
                   value={contact.resumeDetail}
-                />
-                <ArrowDown
-                  className="h-4 w-4 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-y-0.5 group-hover:text-foreground"
-                  aria-hidden
+                  action={
+                    <ArrowDown className="h-[1.125rem] w-[1.125rem] transition-transform duration-200 ease-out group-hover/row:translate-y-0.5" />
+                  }
                 />
               </a>
             </li>
           </ul>
         </div>
 
-        <div className="lg:col-span-7 lg:pt-14">
-          <div
-            data-reveal=""
-            className="rounded-md border border-border bg-surface p-4 sm:p-8 lg:p-10"
-          >
-            {formStatus === "success" ? (
-              <div key="success" className="fade-swap flex flex-col items-start gap-5 py-6">
-                <span className="grid h-12 w-12 place-items-center rounded-full border border-success/40 text-success">
-                  <CheckCircle2 className="h-6 w-6" aria-hidden />
-                </span>
-                <div>
-                  <h3
-                    ref={successHeading}
-                    tabIndex={-1}
-                    className="text-2xl font-semibold tracking-tight"
-                  >
-                    {contact.successTitle}
-                  </h3>
-                  <p className="mt-2 max-w-[48ch] leading-relaxed text-muted-foreground">
-                    {contact.successText}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    formOpenedAt.current = Date.now();
-                    setFormStatus("idle");
-                  }}
-                  className={buttonClasses("secondary", "sm")}
+        <div data-reveal="" className="self-start rounded-3xl bg-abyss-raised p-5 sm:p-8 lg:p-10">
+          {formStatus === "success" ? (
+            <div key="success" className="fade-swap flex flex-col items-start gap-6 py-4">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-signal text-signal-foreground">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="check-draw h-7 w-7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
                 >
-                  <RotateCcw className="h-4 w-4" aria-hidden />
-                  {contact.sendAnother}
-                </button>
+                  <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
+                </svg>
+              </span>
+              <div>
+                <h3
+                  ref={successHeading}
+                  tabIndex={-1}
+                  className="font-display text-3xl font-semibold tracking-[-0.02em]"
+                >
+                  {contact.successTitle}
+                </h3>
+                <p className="mt-3 max-w-[48ch] text-abyss-muted">{contact.successText}</p>
               </div>
-            ) : (
-              <form key="form" onSubmit={handleSubmit(onSubmit)} noValidate>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
-                >
-                  <label htmlFor="contact-hp">Não preencha este campo</label>
-                  <input
-                    ref={honeypot}
-                    id="contact-hp"
-                    name="contact_hp"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-                </div>
-
-                <h3 className="text-xl font-semibold tracking-tight">{contact.formTitle}</h3>
-
-                {formStatus === "error" && (
-                  <div
-                    role="alert"
-                    className="fade-swap mt-5 rounded-sm border border-destructive/40 bg-destructive/10 p-4 text-sm"
-                  >
-                    <p className="font-medium text-destructive">{contact.errorTitle}</p>
-                    <p className="mt-1 text-muted-foreground">{contact.errorDescription}</p>
-                  </div>
+              <button
+                type="button"
+                onClick={() => {
+                  formOpenedAt.current = Date.now();
+                  setFormStatus("idle");
+                }}
+                className={buttonClasses(
+                  "outline",
+                  "sm",
+                  "border-abyss-muted text-abyss-foreground hover:border-abyss-foreground hover:bg-white/5",
                 )}
+              >
+                {contact.sendAnother}
+              </button>
+            </div>
+          ) : (
+            <form key="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-auto left-[-9999px] h-px w-px overflow-hidden"
+              >
+                <label htmlFor="contact-hp">Não preencha este campo</label>
+                <input
+                  ref={honeypot}
+                  id="contact-hp"
+                  name="contact_hp"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
 
-                <div className="mt-4 grid gap-3.5 sm:grid-cols-2 md:mt-6 md:gap-5">
-                  <div className="grid content-start gap-2">
-                    <label htmlFor="contact-name" className="text-sm font-medium">
-                      {contact.name}
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      autoComplete="name"
-                      autoCapitalize="words"
-                      enterKeyHint="next"
-                      disabled={isSubmitting}
-                      placeholder={contact.namePlaceholder}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? "name-error" : undefined}
-                      {...register("name")}
-                      className={cn(fieldClasses(Boolean(errors.name)), "min-h-12")}
-                    />
-                    {errors.name && (
-                      <p id="name-error" className="text-sm text-destructive">
-                        {errors.name.message}
-                      </p>
-                    )}
-                  </div>
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">
+                {contact.formTitle}
+              </h3>
 
-                  <div className="grid content-start gap-2">
-                    <label htmlFor="contact-email" className="text-sm font-medium">
-                      {contact.email}
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      autoComplete="email"
-                      inputMode="email"
-                      autoCapitalize="none"
-                      autoCorrect="off"
-                      enterKeyHint="next"
-                      spellCheck={false}
-                      disabled={isSubmitting}
-                      placeholder={contact.emailPlaceholder}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? "email-error" : undefined}
-                      {...register("email")}
-                      className={cn(fieldClasses(Boolean(errors.email)), "min-h-12")}
-                    />
-                    {errors.email && (
-                      <p id="email-error" className="text-sm text-destructive">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="grid gap-2 sm:col-span-2">
-                    <label htmlFor="contact-message" className="text-sm font-medium">
-                      {contact.message}
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={6}
-                      autoComplete="off"
-                      autoCapitalize="sentences"
-                      enterKeyHint="send"
-                      onKeyDown={submitOnShortcut}
-                      disabled={isSubmitting}
-                      placeholder={contact.messagePlaceholder}
-                      aria-invalid={Boolean(errors.message)}
-                      aria-describedby={errors.message ? "message-error" : undefined}
-                      {...register("message")}
-                      className={cn(
-                        fieldClasses(Boolean(errors.message)),
-                        "resize-y py-3 leading-relaxed max-md:h-28 max-md:resize-none",
-                      )}
-                    />
-                    {errors.message && (
-                      <p id="message-error" className="text-sm text-destructive">
-                        {errors.message.message}
-                      </p>
-                    )}
-                  </div>
+              {formStatus === "error" && (
+                <div
+                  role="alert"
+                  className="fade-swap mt-5 rounded-xl border border-alert bg-alert/10 p-4"
+                >
+                  <p className="font-semibold">{contact.errorTitle}</p>
+                  <p className="mt-1 text-abyss-muted">{contact.errorDescription}</p>
                 </div>
+              )}
 
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 md:mt-6">
-                  <button
-                    type="submit"
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                <div className="grid content-start gap-2">
+                  <label htmlFor="contact-name" className="font-medium">
+                    {contact.name}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    autoCapitalize="words"
+                    enterKeyHint="next"
                     disabled={isSubmitting}
-                    aria-busy={isSubmitting}
-                    className={buttonClasses("primary", "md", "w-full sm:w-auto")}
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                        {contact.sending}
-                      </>
-                    ) : (
-                      <>
-                        {contact.submit}
-                        <Send className={buttonIconNudge} aria-hidden />
-                      </>
-                    )}
-                  </button>
-                  <span className="hidden font-mono text-xs text-muted-foreground md:inline">
-                    {contact.shortcutHint}
-                  </span>
+                    placeholder={contact.namePlaceholder}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    {...register("name")}
+                    className={cn(fieldClasses(Boolean(errors.name)), "min-h-13")}
+                  />
+                  {errors.name && (
+                    <p id="name-error" className={errorText}>
+                      {errors.name.message}
+                    </p>
+                  )}
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:mt-5">
-                  {contact.formHint}{" "}
-                  <a
-                    href={`mailto:${links.email}`}
-                    className="font-medium [overflow-wrap:anywhere] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:-my-1.5"
-                  >
-                    {links.email}
-                  </a>
-                  .
-                </p>
-              </form>
-            )}
-          </div>
+                <div className="grid content-start gap-2">
+                  <label htmlFor="contact-email" className="font-medium">
+                    {contact.email}
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    enterKeyHint="next"
+                    spellCheck={false}
+                    disabled={isSubmitting}
+                    placeholder={contact.emailPlaceholder}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    {...register("email")}
+                    className={cn(fieldClasses(Boolean(errors.email)), "min-h-13")}
+                  />
+                  {errors.email && (
+                    <p id="email-error" className={errorText}>
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid gap-2 sm:col-span-2">
+                  <label htmlFor="contact-message" className="font-medium">
+                    {contact.message}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    autoComplete="off"
+                    autoCapitalize="sentences"
+                    enterKeyHint="send"
+                    onKeyDown={submitOnShortcut}
+                    disabled={isSubmitting}
+                    placeholder={contact.messagePlaceholder}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    {...register("message")}
+                    className={cn(
+                      fieldClasses(Boolean(errors.message)),
+                      "resize-y py-3.5 leading-relaxed max-md:resize-none",
+                    )}
+                  />
+                  {errors.message && (
+                    <p id="message-error" className={errorText}>
+                      {errors.message.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  aria-busy={isSubmitting}
+                  className={buttonClasses("primary", "md", "w-full sm:w-auto")}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                      {contact.sending}
+                    </>
+                  ) : (
+                    <>
+                      {contact.submit}
+                      <Send className={buttonIconNudge} aria-hidden />
+                    </>
+                  )}
+                </button>
+                <span className="hidden text-[0.9375rem] text-abyss-muted lg:inline">
+                  {contact.shortcutHint}
+                </span>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

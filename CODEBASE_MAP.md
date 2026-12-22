@@ -10,8 +10,9 @@
 
 - **Framework**: [TanStack Start](https://tanstack.com/start) (Full-stack SSR com React 19 e Vite 8)
 - **Roteamento**: TanStack Router com _file-based routing_ (`src/routes/`)
-- **Estilização**: Tailwind CSS v4 (`@tailwindcss/vite`), identidade verde-floresta/menta em OKLCH (herdada do visual original), com estrutura editorial em CSS variables
-- **Animações**: CSS nativo + `IntersectionObserver` (`useRevealOnScroll`), sem bibliotecas de animação, com tratamento estrito de `prefers-reduced-motion`
+- **Estilização**: Tailwind CSS v4 (`@tailwindcss/vite`), identidade "camada por camada" em OKLCH (ver `DESIGN.md`)
+- **Animações**: CSS nativo (keyframes, transições, View Transitions) + `IntersectionObserver`, sem bibliotecas, com tratamento de `prefers-reduced-motion`
+- **Fontes**: Funnel Display e Funnel Sans, servidas pelo próprio site (`@fontsource-variable/*`)
 - **Validação & Formulários**: React Hook Form + Zod (`@hookform/resolvers/zod`)
 - **Comunicação Server-Side**: `createServerFn` do TanStack Start com envio de e-mails transacionais via Resend API
 - **Build & Deploy**: Nitro (`cloudflare-module` preset) direcionado a Cloudflare Workers & Pages
@@ -31,17 +32,17 @@ graph TD
     SkipLink["Skip to Content (#conteudo)"]
 
     subgraph PageLayout["Single Page Shell (src/routes/index.tsx)"]
-      Header["Header (Nav + LanguageToggle + ThemeToggle + CTA)"]
+      Header["Header (nav + idioma + tema + CTA) e dock inferior no celular"]
 
       subgraph MainContent["Main Section (#conteudo)"]
-        Hero["Hero (Disponibilidade + CTAs + Retrato + Resumo profissional)"]
-        About["About (Texto + Pilares com evidência nos projetos)"]
-        Tech["Technologies (Grupos em linhas + Chips com Ícones)"]
-        Proj["Projects (Lista de estudos de caso com captura emoldurada)"]
+        Hero["Hero (título, CTAs e retrato com placas)"]
+        Proj["Projects (cartões com 'Ver por dentro')"]
+        About["About (texto + fatos)"]
+        Tech["Technologies (faixas por camada)"]
         Contact["Contact (Canais diretos + Formulário Validado)"]
       end
 
-      Footer["Footer (Links + CopyEmail + BackToTop)"]
+      Footer["Footer (Nome + BackToTop)"]
       Sonner["Sonner Toaster (Notificações, montado na página)"]
     end
   end
@@ -66,9 +67,10 @@ graph TD
   LangProv --> Header
   LangProv --> MainContent
   MainContent --> Hero
+  MainContent --> Proj
   MainContent --> About
   MainContent --> Tech
-  MainContent --> Proj
+  Proj --> LayerStack["LayerStack (vista explodida)"]
   MainContent --> Contact
   LangProv --> Footer
   LangProv --> Sonner
@@ -87,51 +89,51 @@ graph TD
 
 ### 3.1. Núcleo da Aplicação & Configurações de Rota
 
-| Arquivo          | Caminho                 | Responsabilidade & Detalhes                                                                                                                                                                                                                                         | Exports Principais         | Dependências Chave                                                                            |
-| ---------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------- |
-| **Entry Server** | `src/server.ts`         | Entrypoint do servidor SSR Nitro/Cloudflare. Captura erros críticos não tratados da camada h3 e renderiza página de fallback estática.                                                                                                                              | `export default { fetch }` | `@tanstack/react-start/server-entry`, `./lib/error-capture`, `./lib/error-page`               |
-| **Start Config** | `src/start.ts`          | Configuração do TanStack Start com middlewares de CSRF para `serverFn` e middleware global de captura de erro 500.                                                                                                                                                  | `startInstance`            | `@tanstack/react-start`, `./lib/error-page`                                                   |
-| **Router Setup** | `src/router.tsx`        | Instancia o `createRouter` integrando `QueryClient` do `@tanstack/react-query`, histórico e `scrollRestoration: true`.                                                                                                                                              | `getRouter()`              | `@tanstack/react-router`, `@tanstack/react-query`, `./routeTree.gen`                          |
-| **Root Shell**   | `src/routes/__root.tsx` | Layout raiz HTML/Head. Meta tags globais, script inline anti-flicker (preferência salva ou `prefers-color-scheme`), fontes Archivo (títulos, eixos `wdth`/`wght`), Inter Tight (texto) e JetBrains Mono, `NotFoundComponent` e `ErrorComponent` (via `StatusPage`). | `Route`                    | `@tanstack/react-router`, `@tanstack/react-query`, `@/data/portfolio`, `@/theme/theme-config` |
-| **Home Page**    | `src/routes/index.tsx`  | Rota principal `/`. Providers (`ThemeProvider`, `LanguageProvider`), SEO (Open Graph `profile`, Twitter, canonical, JSON-LD `Person` com `alumniOf`/`knowsAbout`), `useRevealOnScroll()`, skip link, seções e `<Toaster />`.                                        | `Route`                    | Componentes de portfolio, dados de `portfolio.ts`, providers                                  |
-| **Route Tree**   | `src/routeTree.gen.ts`  | Árvore de rotas gerada automaticamente pelo plugin TanStack Router. **Não editar manualmente**.                                                                                                                                                                     | `routeTree`                | `@tanstack/react-router`                                                                      |
+| Arquivo          | Caminho                 | Responsabilidade & Detalhes                                                                                                                                                                                                     | Exports Principais         | Dependências Chave                                                                            |
+| ---------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------- |
+| **Entry Server** | `src/server.ts`         | Entrypoint do servidor SSR Nitro/Cloudflare. Captura erros críticos não tratados da camada h3 e renderiza página de fallback estática.                                                                                          | `export default { fetch }` | `@tanstack/react-start/server-entry`, `./lib/error-capture`, `./lib/error-page`               |
+| **Start Config** | `src/start.ts`          | Configuração do TanStack Start com middlewares de CSRF para `serverFn` e middleware global de captura de erro 500.                                                                                                              | `startInstance`            | `@tanstack/react-start`, `./lib/error-page`                                                   |
+| **Router Setup** | `src/router.tsx`        | Instancia o `createRouter` integrando `QueryClient` do `@tanstack/react-query`, histórico e `scrollRestoration` como função (não devolve ao topo quem rolou antes da hidratação).                                               | `getRouter()`              | `@tanstack/react-router`, `@tanstack/react-query`, `./routeTree.gen`                          |
+| **Root Shell**   | `src/routes/__root.tsx` | Layout raiz HTML/Head. Meta tags globais, script inline anti-flicker (preferência salva ou `prefers-color-scheme`), preload das fontes Funnel Display e Funnel Sans, `NotFoundComponent` e `ErrorComponent` (via `StatusPage`). | `Route`                    | `@tanstack/react-router`, `@tanstack/react-query`, `@/data/portfolio`, `@/theme/theme-config` |
+| **Home Page**    | `src/routes/index.tsx`  | Rota principal `/`. Providers (`ThemeProvider`, `LanguageProvider`), SEO (Open Graph `profile`, Twitter, canonical, JSON-LD `Person` com `alumniOf`/`knowsAbout`), `useRevealOnScroll()`, skip link, seções e `<Toaster />`.    | `Route`                    | Componentes de portfolio, dados de `portfolio.ts`, providers                                  |
+| **Route Tree**   | `src/routeTree.gen.ts`  | Árvore de rotas gerada automaticamente pelo plugin TanStack Router. **Não editar manualmente**.                                                                                                                                 | `routeTree`                | `@tanstack/react-router`                                                                      |
 
 ---
 
 ### 3.2. Estado Global e Internacionalização
 
-| Arquivo               | Caminho                         | Responsabilidade & Detalhes                                                                                                                                                                                            | Exports Principais                                                             |
-| --------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **Theme Config**      | `src/theme/theme-config.ts`     | Tipo `Theme`, chave `portfolio-theme` e cores de `theme-color` (`#080f0c` dark, `#f3f8f5` light), compartilhados com o script anti-flicker.                                                                            | `Theme`, `themeStorageKey`, `themeColors`                                      |
-| **Theme Provider**    | `src/theme/ThemeProvider.tsx`   | Controla tema `dark` / `light` (sincroniza com a classe aplicada pelo script e segue o sistema se não houver escolha salva). Desativa transições durante a troca (`.theme-switching`).                                 | `ThemeProvider`, `useTheme()`, tipo `Theme`                                    |
-| **Language Provider** | `src/i18n/LanguageProvider.tsx` | Dicionários `pt-BR` (padrão) e `en`. Textos de seções indexados por id (`projects.entries[projectId]`, `technologies.groups[groupId]`, `about.pillars[pillarId]`), garantindo paridade de chaves pelo tipo `Messages`. | `LanguageProvider`, `useLanguage()`, `languages`, tipos `Language`, `Messages` |
+| Arquivo               | Caminho                         | Responsabilidade & Detalhes                                                                                                                                                                                                                                 | Exports Principais                                                             |
+| --------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Theme Config**      | `src/theme/theme-config.ts`     | Tipo `Theme`, chave `portfolio-theme` e cores de `theme-color` (`#191715` dark, `#151312` light), compartilhados com o script anti-flicker.                                                                                                                 | `Theme`, `themeStorageKey`, `themeColors`                                      |
+| **Theme Provider**    | `src/theme/ThemeProvider.tsx`   | Controla tema `dark` / `light` (sincroniza com a classe aplicada pelo script e segue o sistema se não houver escolha salva). Claro é o padrão em `:root`; escuro usa a classe `.dark`. `toggleTheme(origem?)` abre a troca em círculo com View Transitions. | `ThemeProvider`, `useTheme()`, tipo `Theme`                                    |
+| **Language Provider** | `src/i18n/LanguageProvider.tsx` | Dicionários `pt-BR` (padrão) e `en`. Textos de seções indexados por id (`projects.entries[projectId]`, `layers[layerId]`, `technologies.layers[layerId]`), garantindo paridade de chaves pelo tipo `Messages`.                                              | `LanguageProvider`, `useLanguage()`, `languages`, tipos `Language`, `Messages` |
 
 ---
 
 ### 3.3. Componentes da Interface (`src/components/portfolio/`)
 
-| Componente         | Arquivo                 | Responsabilidade Técnica & UX                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Header**         | `Header.tsx`            | Barra `sticky` com blur e Scroll-Spy (`IntersectionObserver`, `aria-current="location"`). Desktop: links Sobre/Stack/Projetos + `LanguageToggle` (PT/EN, `aria-pressed`) + `ThemeToggle` + CTA "Fale comigo". Mobile: painel com links numerados, foco no primeiro link ao abrir, fecha com Escape/clique fora/resize.                                                                                               |
-| **SectionHeading** | `SectionHeading.tsx`    | Cabeçalho padrão das seções: `h2` com filete vertical de acento e `id` para `aria-labelledby` e introdução opcional.                                                                                                                                                                                                                                                                                                 |
-| **Hero**           | `Hero.tsx`              | Selo de disponibilidade, `h1` com o nome, cargo + foco, descrição, CTAs (Ver projetos / Baixar currículo), cargo com efeito de digitação (`.typing-role`), retrato grande com moldura vazada (`.frame-square`; no mobile fica acima do texto, limitado a 58svh) e faixa "Resumo profissional" (`dl`) com projetos publicados (derivado dos dados), foco, formação e base. Entrada via CSS (`.rise`, `.portrait-in`). |
-| **About**          | `About.tsx`             | Título fixo (`sticky`) à esquerda; à direita, texto e 3 pilares (`pillars`) com links "Aplicado em" para os projetos que comprovam cada competência (`#projeto-{id}`).                                                                                                                                                                                                                                               |
-| **Technologies**   | `Technologies.tsx`      | Grupos (Front-end, Back-end, Dados e entrega) em linhas: título + resumo à esquerda, chips com `TechIcon` à direita.                                                                                                                                                                                                                                                                                                 |
-| **TechIcon**       | `TechIcon.tsx`          | Ícones de tecnologias (`react-icons/si` + `lucide-react`) usados em `Technologies.tsx` e `Projects.tsx`.                                                                                                                                                                                                                                                                                                             |
-| **Projects**       | `Projects.tsx`          | Lista ordenada de estudos de caso (`ProjectCase`): categoria, nome, destaque técnico, descrição, stack e links demo/código; captura em moldura com o host real da demo. Mobile: captura acima do texto. Link "Ver todos no GitHub".                                                                                                                                                                                  |
-| **Contact**        | `Contact.tsx`           | Canais diretos (copiar e-mail, LinkedIn, GitHub, currículo) + formulário Zod bilíngue com React Hook Form, `Ctrl/Cmd + Enter`, `aria-busy`, alerta de erro e foco movido para o título de sucesso.                                                                                                                                                                                                                   |
-| **Footer**         | `Footer.tsx`            | Nome, tagline, links com rótulo visível (GitHub, LinkedIn, copiar e-mail, currículo), créditos de stack e "Voltar ao topo".                                                                                                                                                                                                                                                                                          |
-| **Floating CTA**   | `FloatingContactCta.tsx`| Botão flutuante "Fale comigo" exclusivo no mobile (`< 768px`), exibido após o Hero e oculto ao alcançar a seção Contato.                                                                                                                                                                                                                                                                                            |
-| **Internal Nav**   | `internalNavigation.ts` | `scrollToSection(event, id)`: rolagem suave (instantânea com movimento reduzido) e foco programático no destino (`tabindex="-1"`) para leitores de tela e teclado.                                                                                                                                                                                                                                                   |
+| Componente       | Arquivo                 | Responsabilidade                                                                                                                                                                                                                                        |
+| ---------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Header**       | `Header.tsx`            | Barra `sticky` a partir de 768px (nav com pílula deslizante, idioma, tema, CTA). No celular a barra rola com a página e a navegação vira um dock fixo embaixo (Projetos, Sobre, Stack, Contato), que some enquanto um campo do formulário está em foco. |
+| **LogoMark**     | `LogoMark.tsx`          | Marca em SVG: três placas empilhadas. Usada no cabeçalho e na `StatusPage`; o favicon é a mesma forma.                                                                                                                                                  |
+| **LayerStack**   | `LayerStack.tsx`        | Vista explodida em CSS (isométrica, sem perspectiva) dos projetos: tela, rotas, tabelas e plataforma. Props `faces`, `open`, `activeLayer`. As placas são decorativas (`aria-hidden`); a imagem tem `alt`.                                              |
+| **Hero**         | `Hero.tsx`              | Sobre o preto: `h1` revelado palavra por palavra, descrição, CTAs e o retrato com três placas atrás (`.hero-portrait`, `.hero-plate`).                                                                                                                  |
+| **Projects**     | `Projects.tsx`          | Dois cartões largos e dois lado a lado. O botão "Ver por dentro" separa as camadas; a tabela ao lado lista a tecnologia de cada uma. Link de demo só aparece quando `demo` não é `null`.                                                                |
+| **About**        | `About.tsx`             | Título à esquerda; texto, formação, base e o que procura à direita, com link do currículo. O retrato fica só no Hero.                                                                                                                                   |
+| **Technologies** | `Technologies.tsx`      | Uma faixa de cor por camada; em telas com 780px ou mais de altura elas empilham com `position: sticky`.                                                                                                                                                 |
+| **TechIcon**     | `TechIcon.tsx`          | Ícones de tecnologias (`react-icons/si` + `lucide-react`).                                                                                                                                                                                              |
+| **Contact**      | `Contact.tsx`           | Canais diretos (copiar e-mail, LinkedIn, GitHub, currículo) + formulário Zod bilíngue com React Hook Form, `Ctrl/Cmd + Enter`, `aria-busy`, alerta de erro e foco movido para o título de sucesso.                                                      |
+| **Footer**       | `Footer.tsx`            | Nome, tagline e "Voltar ao topo".                                                                                                                                                                                                                       |
+| **Internal Nav** | `internalNavigation.ts` | `scrollToSection(event, id)`: rolagem suave (instantânea com movimento reduzido) e foco programático no destino.                                                                                                                                        |
 
 ---
 
 ### 3.4. Componentes UI Reutilizáveis (`src/components/ui/`)
 
-| Componente        | Arquivo                              | Descrição                                                                                                                            |
-| ----------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Button styles** | `src/components/ui/button-styles.ts` | `buttonClasses(variant, size, className)` (`primary` / `secondary`, `sm` / `md`) e `buttonIconNudge` para ícones com microinteração. |
-| **Sonner**        | `src/components/ui/sonner.tsx`       | Provedor de toasts leves integrado com as classes do Tailwind e variáveis de tema.                                                   |
+| Componente        | Arquivo                              | Descrição                                                                                                      |
+| ----------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **Button styles** | `src/components/ui/button-styles.ts` | `buttonClasses(variant, size, className)` com `primary` (ferrugem), `solid` e `outline`; tamanhos `sm` e `md`. |
+| **Sonner**        | `src/components/ui/sonner.tsx`       | Provedor de toasts leves integrado com as classes do Tailwind e variáveis de tema.                             |
 
 ---
 
@@ -147,6 +149,7 @@ graph TD
 | **Error Page**        | `src/lib/error-page.ts`           | Template HTML puro para respostas 500 caso ocorra falha catastrófica de SSR sem quebrar a resposta HTTP.                                                                                                                                                           |
 | **Utils**             | `src/lib/utils.ts`                | `cn(...inputs)` (`clsx` + `tailwind-merge`) e `prefersReducedMotion()`.                                                                                                                                                                                            |
 | **useCopyEmail**      | `src/hooks/useCopyEmail.ts`       | Copia o e-mail para `navigator.clipboard`, altera ícone temporariamente por 2s e dispara toast no Sonner (com ajuste mobile/desktop).                                                                                                                              |
+| **useActiveSection**  | `src/hooks/useActiveSection.ts`   | Scroll-spy. Retorna `[active, goTo]`; `goTo` trava o destaque no destino durante a rolagem iniciada por clique.                                                                                                                                                    |
 | **useMobile**         | `src/hooks/use-mobile.tsx`        | Hook que escuta a media query `(max-width: 767px)` para alternar layouts e comportamentos dinâmicos.                                                                                                                                                               |
 
 ---
@@ -155,17 +158,13 @@ graph TD
 
 Centraliza todas as informações do profissional:
 
-- `profile`: Nome, role ("Desenvolvedor Full Stack"), iniciais, avatar WebP, instituição (Senac RS) e localização.
-- `links`: GitHub (`zGeanx`), LinkedIn, E-mail (`geanlucadias12@gmail.com`), Currículo (`/gean-luca-cv.pdf`) e nome do arquivo baixado.
-- `sectionIds`: ids das seções usados pelo Scroll-Spy (`inicio`, `sobre`, `tecnologias`, `projetos`, `contato`).
-- `techGroups`: `frontend`, `backend`, `delivery` (textos em `messages.technologies.groups`).
-- `pillars`: competências (`interfaces`, `apis`, `delivery`) com os ids dos projetos que as comprovam.
-- `publishedProjectCount`: total de projetos com demo publicada (exibido no Hero).
-- `projects` (textos em `messages.projects.entries[id]`):
-  1. **Pulso TV** (React, TS, Vinext, Cloudflare Workers, Vite, Tailwind)
-  2. **Sistema de Folgas** (React, Django, PostgreSQL, DRF, JWT, Supabase, Vite)
-  3. **API Pulso** (Hono, D1, React, Cloudflare Workers, TS, JWT, Zod)
-  4. **Books Library** (Next.js, Flask, Docker, TS, SQLite, shadcn/ui)
+- `profile`: nome, cargo, `portrait` (WebP), instituição (Senac RS) e localização.
+- `links`: GitHub (`zGeanx`), LinkedIn, e-mail, currículo (`/gean-luca-cv.pdf`) e nome do arquivo baixado.
+- `sectionIds`: ids das seções, na ordem da página (`inicio`, `projetos`, `sobre`, `tecnologias`, `contato`).
+- `layerIds`: `interface`, `api`, `data`, `deploy`. Estrutura toda a página.
+- `techByLayer`: tecnologias por camada (seção Stack e `knowsAbout` do JSON-LD).
+- `projects`: por projeto, `layers` (tecnologias por camada), `faces` (imagem, rotas, tabelas, plataformas e host desenhados nas placas; tudo vem do código dos repositórios), `demo` (`string | null`) e `repo`. Textos em `messages.projects.entries[id]`.
+- A demo do **Books Library** está fora do ar (`demo: null`). Ao republicar, informe a URL ali.
 
 ---
 
@@ -225,8 +224,8 @@ stateDiagram-v2
     [*] --> ReadStorage: localStorage.getItem("portfolio-theme")
     ReadStorage --> ApplyDark: Se "dark" ou (null e sistema escuro)
     ReadStorage --> ApplyLight: Se "light" ou (null e sistema claro)
-    ApplyDark --> SetDarkMeta: classList.remove("light") & theme-color = #080f0c
-    ApplyLight --> SetLightMeta: classList.add("light") & theme-color = #f3f8f5
+    ApplyDark --> SetDarkMeta: classList.add("dark") & theme-color = #191715
+    ApplyLight --> SetLightMeta: classList.remove("dark") & theme-color = #151312
   }
 
   BootstrapScript --> ReactHydration: Hidratação do React
@@ -244,37 +243,24 @@ stateDiagram-v2
 
 ## 6. Sistema de Animação & Motion Pipeline
 
-1. **Entrada do Hero (CSS puro)**: `.rise` (fade + translate, atraso por `--rise-delay`) e `.portrait-in` (revelação do retrato com `clip-path`).
-2. **Revelação ao rolar (`useRevealOnScroll`)**: elementos com `data-reveal=""` abaixo da dobra recebem `pending` e passam a `visible` ao entrar na viewport; atraso escalonado via `--reveal-delay`.
-3. **Microinterações**: deslocamento de ícones em botões (`buttonIconNudge`), sublinhado animado (`link-underline`), zoom sutil das capturas (`.project-shot`) apenas em dispositivos com hover.
-4. **Acessibilidade estrita**: com `prefers-reduced-motion: reduce`, animações e transições são neutralizadas em CSS e o hook não esconde nada; a troca de tema desativa transições (`.theme-switching`); impressão força tudo visível.
+1. **Abertura**: as palavras do título sobem de trás de uma máscara (`word-up`), o retrato se revela de baixo para cima (`portrait-in`) e as placas surgem atrás dele (`plate-up`). Texto e botões entram com `.rise`.
+2. **Requisição**: um pulso ferrugem desce pelas placas em 3 ciclos, só com a pilha aberta e visível.
+3. **Projetos**: `data-open` em `LayerStack` usa transições com curva de mola, então abrir e fechar pode ser interrompido.
+4. **Faixas da stack**: empilham com `sticky`. A última tem `min-height` para cobrir a mais alta no fim da pilha.
+5. **Revelação ao rolar (`useRevealOnScroll`)**: `data-reveal` nos cartões e no formulário.
+6. **Tema**: View Transition em círculo a partir do botão; sem suporte, a troca é imediata.
+7. **Movimento reduzido**: a pilha já aparece montada, sem pulso, sem deslocamentos. Impressão força tudo visível.
 
 ---
 
 ## 7. Tokens de Design & Tailwind CSS v4
 
-O projeto utiliza **Tailwind CSS v4** com tokens declarados via `@theme inline` em `src/styles.css`:
+Tokens em `src/styles.css` (`:root` claro, `:root.dark` escuro) expostos por `@theme inline`. Regras de uso em `DESIGN.md`.
 
-```css
-/* Paleta Dark (padrão sem preferência do sistema) */
---background: oklch(0.16 0.014 165); /* #080f0c verde-floresta escuro */
---foreground: oklch(0.95 0.008 165); /* 16.8:1 */
---muted-foreground: oklch(0.72 0.022 165); /* 7.9:1 */
---primary: oklch(0.78 0.12 165); /* menta, 10.2:1 */
---border: oklch(0.3 0.02 165);
---border-strong: oklch(0.52 0.04 165); /* bordas de campos ≥ 3:1 */
-
-/* Paleta Light (.light) */
---background: oklch(0.975 0.007 165); /* #f3f8f5 */
---foreground: oklch(0.19 0.025 165); /* 17.1:1 */
---muted-foreground: oklch(0.4 0.025 165); /* 8.5:1 */
---primary: oklch(0.46 0.12 165); /* 6.1:1 (texto claro sobre ele: 6.3:1) */
-```
-
-- **Utilitários próprios**: `shell` (container), `section-y` (ritmo vertical), `display` (títulos em Archivo semi-expandida), `eyebrow` (rótulos mono), `link-underline`.
-- **Fontes**:
-  - Sans: `Inter Tight` para texto corrido; `Archivo` variável (`wdth` 100–125) apenas em títulos (`font-display`)
-  - Mono: `JetBrains Mono` 400/500 para cargo, rótulos, hosts e stacks
+- **Camadas**: `--layer-0` a `--layer-3`, com `-edge` (lateral da placa) e `--on-layer-*` (texto).
+- **Ação**: `--signal`, `--signal-hover`, `--signal-foreground`. **Erro**: `--alert`.
+- **Preto**: `--abyss*` (cabeçalho, abertura, contato, rodapé); `.on-abyss` adapta texto, borda e foco. Também `--stage` (palco dos projetos) e `--dock`.
+- **Utilitários**: `shell`, `display`, `section-title`, `link-line`.
 
 ---
 
@@ -282,6 +268,8 @@ O projeto utiliza **Tailwind CSS v4** com tokens declarados via `@theme inline` 
 
 - `npm run dev`: Inicia o servidor Vite local na porta configurada (`http://localhost:8080`).
 - `npm run build`: Executa `vite build` gerando a saída SSR Nitro em `.output/`. Nenhum segredo é lido ou gravado no build.
+- `python scripts/build_portfolio_assets.py`: regenera apenas o PDF do currículo.
+- `public/og-image.png` (1200x630) é uma captura do próprio Hero; `public/favicon.png` é a `LogoMark` sobre preto. Atualize os dois se a identidade mudar.
 - **Segredos**: `RESEND_API_KEY` deve ser registrada como Worker secret (`npx wrangler secret put RESEND_API_KEY`), nunca como `vars` no `wrangler.json`.
 - **Headers de segurança**: aplicados por `securityHeadersMiddleware` em `src/start.ts` (CSP, HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`).
 

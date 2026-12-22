@@ -12,8 +12,8 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   // O bootstrap de tema e a hidratação do TanStack usam scripts inline.
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data:",
   "connect-src 'self'",
   "manifest-src 'self'",

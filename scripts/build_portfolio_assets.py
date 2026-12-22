@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -21,7 +19,6 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PDF = ROOT / "public" / "gean-luca-cv.pdf"
-OG_OUTPUT = ROOT / "public" / "og-image.png"
 
 INK = colors.HexColor("#111111")
 BODY_COLOR = colors.HexColor("#1A1A1A")
@@ -262,74 +259,6 @@ def build_resume() -> None:
     document.build(story)
 
 
-def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    preferred = Path("C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf")
-    return ImageFont.truetype(str(preferred), size=size)
-
-
-def build_og_image() -> None:
-    width, height = 1200, 630
-    image = Image.new("RGB", (width, height), "#081211")
-    pixels = image.load()
-    glow_center = (865, 205)
-    for y in range(height):
-        for x in range(width):
-            distance = math.dist((x, y), glow_center)
-            strength = max(0.0, 1.0 - distance / 620.0) ** 2
-            pixels[x, y] = (
-                8 + int(7 * strength),
-                18 + int(34 * strength),
-                17 + int(29 * strength),
-            )
-
-    draw = ImageDraw.Draw(image)
-    draw.rectangle((0, 0, width - 1, height - 1), outline="#233D38", width=2)
-
-    square = Image.new("RGBA", (500, 500), (0, 0, 0, 0))
-    square_draw = ImageDraw.Draw(square)
-    square_draw.rectangle((28, 28, 472, 472), outline=(56, 143, 122, 105), width=2)
-    square = square.rotate(12, resample=Image.Resampling.BICUBIC, expand=True)
-    image.paste(square, (785, -175), square)
-    draw = ImageDraw.Draw(image)
-
-    title_font = load_font(78, bold=True)
-    role_font = load_font(30)
-    body_font = load_font(24)
-    mono_like = load_font(18)
-    initials_font = load_font(98, bold=True)
-
-    draw.text((72, 112), "Gean Luca", font=title_font, fill="#F2F7F5")
-    draw.text((76, 214), "Desenvolvedor Full Stack", font=role_font, fill="#4CC6A6")
-    draw.text(
-        (76, 286),
-        "Aplicações web de ponta a ponta - React, TypeScript, APIs e dados.",
-        font=body_font,
-        fill="#B5C7C2",
-    )
-    draw.text(
-        (76, 438),
-        "React  |  TypeScript  |  Node.js  |  Python  |  PostgreSQL  |  Cloudflare",
-        font=mono_like,
-        fill="#89A09A",
-    )
-    draw.text((76, 530), "geanluca.dev", font=mono_like, fill="#F2F7F5")
-
-    draw.rectangle((910, 188, 1110, 388), outline="#4CC6A6", width=3)
-    initials_box = draw.textbbox((0, 0), "GL", font=initials_font)
-    initials_width = initials_box[2] - initials_box[0]
-    initials_height = initials_box[3] - initials_box[1]
-    draw.text(
-        (1010 - initials_width / 2, 288 - initials_height / 2 - initials_box[1]),
-        "GL",
-        font=initials_font,
-        fill="#F2F7F5",
-    )
-
-    image.save(OG_OUTPUT, format="PNG", optimize=True)
-
-
 if __name__ == "__main__":
     build_resume()
-    build_og_image()
     print(PUBLIC_PDF)
-    print(OG_OUTPUT)

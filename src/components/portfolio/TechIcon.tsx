@@ -22,6 +22,7 @@ import {
   SiSqlite,
   SiSupabase,
   SiTailwindcss,
+  SiTanstack,
   SiTypescript,
   SiVite,
   SiVuedotjs,
@@ -36,6 +37,7 @@ const techIcons: Record<string, IconComponent> = {
   "Next.js": SiNextdotjs,
   "Vue.js": SiVuedotjs,
   Vinext: Layers,
+  "TanStack Start": SiTanstack,
   TypeScript: SiTypescript,
   Vite: SiVite,
   "Tailwind CSS": SiTailwindcss,
@@ -60,7 +62,7 @@ const techIcons: Record<string, IconComponent> = {
   Render: SiRender,
   Git: SiGit,
   Hono: SiHono,
-  D1: SiCloudflare,
+  "API Pulso": SiHono,
   Zod: SiZod,
 };
 

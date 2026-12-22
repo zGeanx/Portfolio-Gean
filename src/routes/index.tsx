@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
 import { Contact } from "@/components/portfolio/Contact";
-import { FloatingContactCta } from "@/components/portfolio/FloatingContactCta";
 import { Footer } from "@/components/portfolio/Footer";
 import { Header } from "@/components/portfolio/Header";
 import { Hero } from "@/components/portfolio/Hero";
@@ -9,7 +8,7 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Technologies } from "@/components/portfolio/Technologies";
 import { scrollToSection } from "@/components/portfolio/internalNavigation";
 import { Toaster } from "@/components/ui/sonner";
-import { links, profile, siteUrl, techGroups } from "@/data/portfolio";
+import { links, profile, siteUrl, techByLayer } from "@/data/portfolio";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
@@ -55,10 +54,10 @@ export const Route = createFileRoute("/")({
           name: profile.name,
           jobTitle: profile.role,
           url: siteUrl,
-          image: new URL(profile.avatar, siteUrl).href,
+          image: new URL(profile.portrait, siteUrl).href,
           sameAs: [links.github, links.linkedin],
           alumniOf: { "@type": "EducationalOrganization", name: profile.institution },
-          knowsAbout: techGroups.flatMap((group) => group.items),
+          knowsAbout: Object.values(techByLayer).flat(),
           address: {
             "@type": "PostalAddress",
             addressLocality: profile.location.city,
@@ -108,20 +107,19 @@ function PortfolioPage() {
       <a
         href="#conteudo"
         onClick={(event) => scrollToSection(event, "conteudo")}
-        className="fixed top-3 left-3 z-[100] inline-flex min-h-11 -translate-y-24 items-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform focus-visible:translate-y-0"
+        className="fixed top-3 left-3 z-[100] inline-flex min-h-11 -translate-y-24 items-center rounded-xl bg-signal px-4 font-semibold text-signal-foreground transition-transform focus-visible:translate-y-0"
       >
         {messages.skipLink}
       </a>
       <Header />
       <main id="conteudo">
         <Hero />
+        <Projects />
         <About />
         <Technologies />
-        <Projects />
         <Contact />
       </main>
       <Footer />
-      <FloatingContactCta />
       <PortfolioToaster />
     </div>
   );

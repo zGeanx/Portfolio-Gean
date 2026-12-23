@@ -38,10 +38,10 @@ export function useCopyEmail() {
         description: messages.contact.copiedDescription,
       });
     } catch {
-      toast.error(messages.contact.errorTitle, {
+      toast.error(messages.contact.copyErrorTitle, {
         id: "copy-email",
         position: toastPosition,
-        description: messages.contact.errorDescription,
+        description: messages.contact.copyErrorDescription,
       });
     }
   };

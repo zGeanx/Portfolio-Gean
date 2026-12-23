@@ -38,11 +38,11 @@ const ptBR = {
   hero: {
     title: "Sistemas web completos, da\u00a0tela ao servidor.",
     description:
-      "Sou Gean Luca, desenvolvedor full stack em Pelotas, RS. Trabalho com React e TypeScript no front-end, Node.js e Python no back-end.",
+      "Sou Gean Luca, desenvolvedor full stack em Pelotas, RS. Disponível para trabalho remoto.",
+    layersLabel: "O que uso em cada camada",
     portraitAlt: "Retrato de Gean Luca",
     viewProjects: "Ver projetos",
-    downloadCv: "Baixar currículo",
-    availability: "Aberto a vagas de estágio e júnior, inclusive remotas.",
+    viewCv: "Ver currículo",
   },
   projects: {
     title: "Projetos que você pode abrir.",
@@ -69,19 +69,20 @@ const ptBR = {
   about: {
     title: "Formado em ADS, com projetos no ar.",
     paragraphs: [
-      "Sou formado em Análise e Desenvolvimento de Sistemas pelo Senac RS. Construo tanto a interface, com React, Next.js, TypeScript e Tailwind CSS, quanto o back-end que sustenta o produto, cuidando de usabilidade, tipagem e organização do código.",
-      "No servidor, desenvolvo APIs REST e serviços serverless com Node.js (Express e Hono) e Python (Django REST Framework e Flask), com autenticação JWT, validação com Zod, bancos relacionais e deploy em Docker e Cloudflare.",
+      "Sou formado em Análise e Desenvolvimento de Sistemas pelo Senac RS. Construo tanto a interface quanto o back-end que sustenta o produto, cuidando de usabilidade, tipagem e organização do código.",
+      "No servidor, desenvolvo APIs REST e serviços serverless com autenticação, validação de dados e bancos relacionais, e cuido também da publicação.",
     ],
     factsLabel: "Resumo profissional",
     facts: {
       education: { label: "Formação", value: "ADS no Senac RS, concluída em 2026" },
       location: { label: "Base", value: "Pelotas, RS" },
-      opportunity: { label: "Busco", value: "Estágio ou vaga júnior, inclusive remota" },
+      opportunity: { label: "Busco", value: "Vaga full stack remota" },
     },
   },
   technologies: {
     title: "O que uso em cada camada.",
     listLabel: "Tecnologias da camada",
+    others: "Também uso",
     layers: {
       interface: "Componentes tipados, layouts responsivos e cuidado com acessibilidade.",
       api: "APIs REST e rotas serverless, com autenticação, validação e regras de negócio.",
@@ -91,7 +92,7 @@ const ptBR = {
   },
   contact: {
     title: "Vamos conversar?",
-    text: "Estou aberto a vagas de desenvolvedor full stack (estágio ou júnior, inclusive remotas), projetos e colaborações. Escreva pelo formulário ou pelo canal que preferir.",
+    text: "Estou aberto a vagas remotas de desenvolvedor full stack, projetos e colaborações. Escreva pelo formulário ou pelo canal que preferir.",
     channelsLabel: "Canais diretos",
     formTitle: "Envie uma mensagem",
     name: "Nome",
@@ -108,8 +109,10 @@ const ptBR = {
     copyAria: "Copiar e-mail",
     copiedTitle: "E-mail copiado!",
     copiedDescription: "Agora é só colar onde preferir.",
+    copyErrorTitle: "Não foi possível copiar o e-mail.",
+    copyErrorDescription: "Selecione o endereço e copie manualmente.",
     resume: "Currículo",
-    resumeDetail: "PDF para download",
+    resumeDetail: "Abrir em PDF",
     errorTitle: "Não foi possível enviar a mensagem.",
     errorDescription: "Tente novamente ou escreva diretamente por e-mail.",
     shortcutHint: "Ctrl + Enter para enviar",
@@ -169,11 +172,11 @@ const en: Messages = {
   hero: {
     title: "Complete web systems, from\u00a0screen to server.",
     description:
-      "I'm Gean Luca, a full-stack developer based in Pelotas, Brazil. I work with React and TypeScript on the front end, Node.js and Python on the back end.",
+      "I'm Gean Luca, a full-stack developer based in Pelotas, Brazil. Available for remote work.",
+    layersLabel: "What I use in each layer",
     portraitAlt: "Portrait of Gean Luca",
     viewProjects: "View projects",
-    downloadCv: "Download résumé",
-    availability: "Open to internships and junior roles, including remote.",
+    viewCv: "View résumé",
   },
   projects: {
     title: "Projects you can open up.",
@@ -199,19 +202,20 @@ const en: Messages = {
   about: {
     title: "Degree completed, projects live.",
     paragraphs: [
-      "I have a degree in Systems Analysis and Development from Senac RS. I build both the interface, with React, Next.js, TypeScript and Tailwind CSS, and the back-end behind the product, caring for usability, type safety and clean code.",
-      "On the server side, I build REST APIs and serverless services with Node.js (Express and Hono) and Python (Django REST Framework and Flask), with JWT authentication, Zod validation, relational databases and deployment on Docker and Cloudflare.",
+      "I have a degree in Systems Analysis and Development from Senac RS. I build both the interface and the back end behind the product, caring for usability, type safety and clean code.",
+      "On the server side, I build REST APIs and serverless services with authentication, data validation and relational databases, and I handle the deployment too.",
     ],
     factsLabel: "Professional summary",
     facts: {
       education: { label: "Education", value: "Systems Development, Senac RS, completed in 2026" },
       location: { label: "Based in", value: "Pelotas, Brazil" },
-      opportunity: { label: "Looking for", value: "Internship or junior role, including remote" },
+      opportunity: { label: "Looking for", value: "Remote full-stack role" },
     },
   },
   technologies: {
     title: "What I use in each layer.",
     listLabel: "Technologies in this layer",
+    others: "I also use",
     layers: {
       interface: "Typed components, responsive layouts and attention to accessibility.",
       api: "REST APIs and serverless routes, with authentication, validation and business rules.",
@@ -221,7 +225,7 @@ const en: Messages = {
   },
   contact: {
     title: "Let's talk?",
-    text: "I'm open to full-stack developer opportunities (internships or junior roles, including remote), as well as projects and collaborations. Reach out through the form or whichever channel you prefer.",
+    text: "I'm open to remote full-stack developer roles, projects and collaborations. Reach out through the form or whichever channel you prefer.",
     channelsLabel: "Direct channels",
     formTitle: "Send a message",
     name: "Name",
@@ -239,8 +243,10 @@ const en: Messages = {
     copyAria: "Copy email",
     copiedTitle: "Email copied!",
     copiedDescription: "You can paste it wherever you prefer.",
+    copyErrorTitle: "The email could not be copied.",
+    copyErrorDescription: "Select the address and copy it manually.",
     resume: "Résumé",
-    resumeDetail: "PDF download",
+    resumeDetail: "Open PDF",
     errorTitle: "The message could not be sent.",
     errorDescription: "Please try again or email me directly.",
     shortcutHint: "Ctrl + Enter to send",

@@ -10,14 +10,14 @@ web
 
 ## Users
 
-- Recrutadores e líderes técnicos avaliando candidatos a vagas de desenvolvedor full stack (estágio ou júnior), muitas vezes pelo celular, com pouco tempo _(inferido)_.
+- Recrutadores e líderes técnicos avaliando candidatos a vagas de desenvolvedor full stack, muitas vezes pelo celular, com pouco tempo _(inferido)_.
 - Pessoas que querem propor um projeto ou colaboração.
 
 O trabalho deles: decidir em poucos minutos se vale chamar o Gean para uma conversa.
 
 ## Product Purpose
 
-Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com código aberto, três delas com demo no ar, e leva a pessoa a entrar em contato ou baixar o currículo.
+Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com código aberto, três delas com demo no ar, e leva a pessoa a entrar em contato ou abrir o currículo.
 
 ## Positioning
 

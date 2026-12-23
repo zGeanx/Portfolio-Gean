@@ -233,10 +233,10 @@ def build_resume() -> None:
         Paragraph(header_contact, contact_style),
         *section_heading("RESUMO PROFISSIONAL"),
         Paragraph(
-            "Desenvolvedor Full Stack Júnior, cursando Análise e Desenvolvimento de Sistemas no Senac RS. "
+            "Desenvolvedor Full Stack Júnior, cursando o último semestre de Análise e Desenvolvimento de Sistemas no Senac RS. "
             "Desenvolvo aplicações web de ponta a ponta, integrando interfaces responsivas em React, Next.js e "
             "TypeScript a APIs REST, autenticação e regras de negócio no back-end com Node.js, Express, Hono, "
-            "Python (Django e Flask) e bancos de dados relacionais. Busco estágio ou posição júnior em "
+            "Python (Django e Flask) e bancos de dados relacionais. Busco posição júnior em "
             "desenvolvimento de software Full Stack.",
             body_style,
         ),
@@ -246,7 +246,7 @@ def build_resume() -> None:
         *project_blocks,
         *section_heading("FORMAÇÃO ACADÊMICA"),
         Paragraph(
-            "<b>Tecnologia em Análise e Desenvolvimento de Sistemas</b> (curso superior) | Senac RS | Cursando",
+            "<b>Tecnologia em Análise e Desenvolvimento de Sistemas</b> (curso superior) | Senac RS | Cursando o último semestre",
             body_style,
         ),
         *section_heading("IDIOMAS"),

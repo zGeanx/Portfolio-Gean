@@ -1,11 +1,10 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Github, Layers } from "lucide-react";
 import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
 import { layerIds, links, projects, type LayerId, type Project } from "@/data/portfolio";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { cn } from "@/lib/utils";
+import { cn, prefersReducedMotion } from "@/lib/utils";
 import { LayerStack } from "./LayerStack";
-import { TechIcon } from "./TechIcon";
 
 /** Os dois primeiros ocupam a largura toda (com lados alternados); os demais dividem a linha. */
 type ProjectLayout = "wide" | "wide-reverse" | "half";
@@ -20,7 +19,32 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
   const [activeLayer, setActiveLayer] = useState<LayerId | null>(null);
   const titleId = `projeto-${project.id}-title`;
   const stageId = useId();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
   const wide = layout !== "half";
+
+  // Mostra a vista por camadas uma única vez; depois disso, só o botão manda.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!project.opensOnScroll || !stage || prefersReducedMotion()) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (!entry?.isIntersecting) return;
+        timer = setTimeout(() => {
+          observer.disconnect();
+          if (!touched.current) setOpen(true);
+        }, 900);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(stage);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [project.opensOnScroll]);
 
   return (
     <li
@@ -37,6 +61,7 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
         )}
       >
         <div
+          ref={stageRef}
           id={stageId}
           className={cn(
             "project-stage relative flex flex-col justify-center px-3 pt-4 pb-17 md:px-6",
@@ -53,7 +78,10 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
           <button
             type="button"
             aria-controls={stageId}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              touched.current = true;
+              setOpen((value) => !value);
+            }}
             className={buttonClasses(
               "solid",
               "sm",
@@ -91,14 +119,7 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
                   <span className="layer-swatch" data-layer={layer} aria-hidden />
                   {layers[layer]}
                 </dt>
-                <dd className="flex flex-wrap gap-x-4 gap-y-1 text-base">
-                  {project.layers[layer].map((tech) => (
-                    <span key={tech} className="inline-flex items-center gap-1.5">
-                      <TechIcon name={tech} className="h-4 w-4 shrink-0 text-muted-foreground" />
-                      {tech}
-                    </span>
-                  ))}
-                </dd>
+                <dd className="text-base text-pretty">{project.layers[layer].join(", ")}</dd>
               </div>
             ))}
           </dl>

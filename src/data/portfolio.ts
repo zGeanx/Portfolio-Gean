@@ -21,7 +21,6 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/gean-luca-a758b5215",
   email: "geanlucadias12@gmail.com",
   resume: "/gean-luca-cv.pdf",
-  resumeFileName: "Gean-Luca-Curriculo.pdf",
 };
 
 export const sectionIds = ["inicio", "projetos", "sobre", "tecnologias", "contato"] as const;
@@ -31,33 +30,45 @@ export type SectionId = (typeof sectionIds)[number];
 export const layerIds = ["interface", "api", "data", "deploy"] as const;
 export type LayerId = (typeof layerIds)[number];
 
+/** Resumo de cada camada nas abas da abertura. Precisa caber em uma linha no celular. */
+export const layerSummary: Record<LayerId, string> = {
+  interface: "React, TypeScript",
+  api: "Node.js, Python",
+  data: "PostgreSQL, SQLite",
+  deploy: "Docker, Cloudflare",
+};
+
 export const techByLayer: Record<LayerId, readonly string[]> = {
   interface: [
     "React",
     "TypeScript",
     "Next.js",
     "TanStack Start",
-    "Vue.js",
-    "Vinext",
     "Vite",
     "Tailwind CSS",
     "shadcn/ui",
   ],
   api: [
     "Node.js",
-    "Express",
-    "Hono",
     "Python",
+    "Hono",
     "Django",
     "Django REST Framework",
     "Flask",
-    "Java",
     "REST API",
     "JWT",
     "Zod",
   ],
-  data: ["PostgreSQL", "MySQL", "SQLite", "Cloudflare D1", "Supabase"],
+  data: ["PostgreSQL", "SQLite", "Cloudflare D1", "Supabase"],
   deploy: ["Docker", "Cloudflare Workers", "Cloudflare Pages", "Render", "Git"],
+};
+
+/** Tecnologias que não aparecem em nenhum dos projetos da página. */
+export const otherTechByLayer: Record<LayerId, readonly string[]> = {
+  interface: ["Vue.js", "Vinext"],
+  api: ["Express", "Java"],
+  data: ["MySQL"],
+  deploy: [],
 };
 
 /** Conteúdo desenhado em cada placa da vista explodida. Tudo vem do código dos repositórios. */
@@ -77,6 +88,8 @@ export type Project = {
   name: string;
   layers: Record<LayerId, readonly string[]>;
   faces: StackFaces;
+  /** Separa as camadas sozinho na primeira vez que o cartão entra na tela. */
+  opensOnScroll?: boolean;
   demo: string | null;
   repo: string;
 };
@@ -107,6 +120,7 @@ export const projects: Project[] = [
       platforms: ["Cloudflare Workers"],
       host: "pulso-tv.online",
     },
+    opensOnScroll: true,
     demo: "https://www.pulso-tv.online/",
     repo: "https://github.com/zGeanx/pulso-tv/tree/v2",
   },
@@ -121,7 +135,7 @@ export const projects: Project[] = [
     },
     faces: {
       image: sistemaFolgasShot,
-      imageSize: [1152, 720],
+      imageSize: [1280, 800],
       routes: [
         ["POST", "/api/auth/login/"],
         ["GET", "/api/auth/me/"],
@@ -160,6 +174,7 @@ export const projects: Project[] = [
       platforms: ["Cloudflare Workers"],
       host: "api.pulso-tv.online",
     },
+    opensOnScroll: true,
     demo: "https://api.pulso-tv.online/",
     repo: "https://github.com/zGeanx/api",
   },

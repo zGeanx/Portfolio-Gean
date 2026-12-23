@@ -42,7 +42,7 @@ function LanguageToggle() {
             aria-pressed={active}
             onClick={() => setLanguage(item.code)}
             className={cn(
-              "inline-flex min-h-11 min-w-10 items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-150",
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-semibold transition-[color,opacity] duration-150 active:opacity-60",
               active
                 ? "text-foreground underline decoration-signal decoration-2 underline-offset-[6px]"
                 : "text-muted-foreground hover:text-foreground",
@@ -98,7 +98,7 @@ export function Header() {
             href="#inicio"
             onClick={(event) => navigate(event, "inicio")}
             translate="no"
-            className="group/logo inline-flex min-h-11 items-center shrink-0 gap-2.5 font-display text-xl font-semibold tracking-tight whitespace-nowrap"
+            className="group/logo inline-flex min-h-11 items-center shrink-0 gap-2.5 font-display text-xl font-semibold tracking-tight whitespace-nowrap transition-opacity duration-150 active:opacity-60"
           >
             <LogoMark className="h-7 w-7" />
             {profile.name}
@@ -118,7 +118,7 @@ export function Header() {
                     aria-current={active === id ? "location" : undefined}
                     onClick={(event) => navigate(event, id)}
                     className={cn(
-                      "flex min-h-11 items-center justify-center rounded-xl px-4 text-base font-medium lg:px-5 transition-colors duration-150",
+                      "flex min-h-11 items-center justify-center rounded-xl px-4 text-base font-medium lg:px-5 transition-[color,opacity] duration-150 active:opacity-60",
                       active === id
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground",

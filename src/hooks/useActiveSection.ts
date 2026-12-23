@@ -1,11 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sectionIds, type SectionId } from "@/data/portfolio";
 
+function sectionInView() {
+  const line = window.innerHeight * 0.45;
+  return sectionIds.find((id) => {
+    const box = document.getElementById(id)?.getBoundingClientRect();
+    return box && box.top <= line && box.bottom > line;
+  });
+}
+
 /** Seção visível no meio da tela. Durante uma rolagem iniciada por clique, mantém o destino. */
 export function useActiveSection() {
   const [active, setActive] = useState<SectionId>("inicio");
   const locked = useRef(false);
   const release = useRef<ReturnType<typeof setTimeout>>(null);
+
+  // Relê a posição: a rolagem pode ter sido interrompida antes de chegar ao destino.
+  const unlock = useCallback(() => {
+    locked.current = false;
+    const current = sectionInView();
+    if (current) setActive(current);
+  }, []);
 
   useEffect(() => {
     const sections = sectionIds
@@ -23,9 +38,6 @@ export function useActiveSection() {
     );
     sections.forEach((section) => observer.observe(section));
 
-    const unlock = () => {
-      locked.current = false;
-    };
     window.addEventListener("scrollend", unlock);
 
     return () => {
@@ -33,16 +45,17 @@ export function useActiveSection() {
       window.removeEventListener("scrollend", unlock);
       if (release.current) clearTimeout(release.current);
     };
-  }, []);
+  }, [unlock]);
 
-  const goTo = useCallback((id: SectionId) => {
-    setActive(id);
-    locked.current = true;
-    if (release.current) clearTimeout(release.current);
-    release.current = setTimeout(() => {
-      locked.current = false;
-    }, 1400);
-  }, []);
+  const goTo = useCallback(
+    (id: SectionId) => {
+      setActive(id);
+      locked.current = true;
+      if (release.current) clearTimeout(release.current);
+      release.current = setTimeout(unlock, 1400);
+    },
+    [unlock],
+  );
 
   return [active, goTo] as const;
 }

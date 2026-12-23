@@ -31,17 +31,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-    const followSystem = () => {
-      if (window.localStorage.getItem(themeStorageKey)) return;
-      const nextTheme: Theme = systemDark.matches ? "dark" : "light";
-      applyTheme(nextTheme);
-      setTheme(nextTheme);
-    };
-
-    systemDark.addEventListener("change", followSystem);
-    return () => systemDark.removeEventListener("change", followSystem);
   }, []);
 
   const toggleTheme = (origin?: Point) => {

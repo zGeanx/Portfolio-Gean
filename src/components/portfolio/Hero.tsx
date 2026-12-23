@@ -1,25 +1,22 @@
 import { Fragment, type CSSProperties } from "react";
-import { ArrowDown, FileDown } from "lucide-react";
-import { buttonClasses } from "@/components/ui/button-styles";
-import { links, profile } from "@/data/portfolio";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
+import { layerIds, layerSummary, links, profile } from "@/data/portfolio";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { scrollToSection } from "./internalNavigation";
 
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
 const rise = (delay: number) => vars({ "--rise-delay": `${delay}ms` });
 
-/** Da mais próxima à mais distante do retrato. */
-const plates = ["var(--layer-1)", "var(--layer-2)", "var(--abyss-border)"];
-
 export function Hero() {
   const { messages } = useLanguage();
-  const { hero } = messages;
+  const { hero, layers } = messages;
 
   return (
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="on-abyss overflow-x-clip bg-background text-foreground"
+      className="on-abyss overflow-x-clip bg-background text-foreground max-md:scroll-mt-20"
     >
       <div className="shell grid gap-10 pt-8 pb-[5.25rem] md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] md:items-center md:gap-10 md:pt-6 lg:min-h-[min(calc(100svh-var(--header-height)),52rem)] lg:gap-20">
         <div>
@@ -55,35 +52,38 @@ export function Hero() {
             </a>
             <a
               href={links.resume}
-              download={links.resumeFileName}
+              target="_blank"
+              rel="noreferrer noopener"
               className={buttonClasses("outline", "md", "max-sm:flex-1 max-sm:px-4")}
             >
-              <FileDown className="h-4 w-4 shrink-0" aria-hidden />
-              {hero.downloadCv}
+              {hero.viewCv}
+              <span className="sr-only">({messages.opensNewTab})</span>
+              <ArrowUpRight className={buttonIconNudge} aria-hidden />
             </a>
           </div>
-
-          <p className="rise mt-5 text-base text-muted-foreground" style={rise(560)}>
-            {hero.availability}
-          </p>
         </div>
 
-        <div className="hero-portrait">
-          {plates.map((color, index) => (
-            <span
-              key={color}
-              aria-hidden
-              className="hero-plate"
-              style={vars({ "--i": index + 1, "--plate": color, zIndex: plates.length - index })}
-            />
-          ))}
+        <div className="hero-portrait w-full md:max-w-[max(18rem,calc(100svh-13rem-4*var(--step)))] md:justify-self-end">
+          <ul aria-label={hero.layersLabel}>
+            {layerIds.map((layer, index) => (
+              <li
+                key={layer}
+                className="hero-plate"
+                data-layer={layer}
+                style={vars({ "--i": index + 1, zIndex: layerIds.length - index })}
+              >
+                <span className="font-semibold">{layers[layer]}</span>
+                <span>{layerSummary[layer]}</span>
+              </li>
+            ))}
+          </ul>
           <img
             src={profile.portrait}
             alt={hero.portraitAlt}
             width={800}
             height={1421}
             fetchPriority="high"
-            className="z-[4] aspect-square object-[center_62%] md:aspect-[4/5] md:max-h-[min(calc(100svh-15rem),44rem)]"
+            className="z-[5] aspect-square object-[center_60%]"
           />
         </div>
       </div>

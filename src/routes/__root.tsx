@@ -18,7 +18,7 @@ import { buttonClasses } from "@/components/ui/button-styles";
 import { profile } from "@/data/portfolio";
 import { themeColors, themeStorageKey } from "@/theme/theme-config";
 
-const themeBootstrapScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem(${JSON.stringify(themeStorageKey)});var k=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;d.classList.toggle("dark",k);d.style.colorScheme=k?"dark":"light";var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",k?${JSON.stringify(themeColors.dark)}:${JSON.stringify(themeColors.light)})}}catch(e){}})();`;
+const themeBootstrapScript = `(function(){try{var d=document.documentElement;var k=localStorage.getItem(${JSON.stringify(themeStorageKey)})==="dark";d.classList.toggle("dark",k);d.style.colorScheme=k?"dark":"light";var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",k?${JSON.stringify(themeColors.dark)}:${JSON.stringify(themeColors.light)})}}catch(e){}})();`;
 
 function StatusPage({
   title,
@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: themeColors.light },
-      { name: "color-scheme", content: "light dark" },
+      { name: "color-scheme", content: "light" },
       { title: `${profile.name} | ${profile.role}` },
       { name: "author", content: profile.name },
       { property: "og:site_name", content: profile.brand },

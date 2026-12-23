@@ -17,11 +17,11 @@ O trabalho deles: decidir em poucos minutos se vale chamar o Gean para uma conve
 
 ## Product Purpose
 
-Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com código aberto, três delas com demo no ar, e leva a pessoa a entrar em contato ou abrir o currículo.
+Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com código aberto e demo no ar, e leva a pessoa a entrar em contato ou abrir o currículo.
 
 ## Positioning
 
-Cada competência citada pode ser conferida: os quatro projetos têm repositório público, três têm demo no ar (a do Books Library saiu do ar), e juntos cobrem interface, API, banco de dados e deploy.
+Cada competência citada pode ser conferida: os quatro projetos têm repositório público e demo no ar, e juntos cobrem interface, API, banco de dados e deploy.
 
 ## Operating Context
 
@@ -46,7 +46,7 @@ A visita costuma começar por um link no currículo, no LinkedIn ou no GitHub. O
 - Projetos: Pulso TV, Sistema de Folgas, API Pulso, Books Library (`src/data/portfolio.ts`), com capturas em `src/assets/`.
 - Retrato: `src/assets/profile.webp`.
 - Currículo: `public/gean-luca-cv.pdf`.
-- Formação: Análise e Desenvolvimento de Sistemas, Senac RS, concluída em 2026.
+- Formação: Análise e Desenvolvimento de Sistemas, Senac RS, cursando o último semestre (dezembro de 2026).
 - Não existem depoimentos, clientes, métricas de uso ou anos de experiência registrados. Não inventar.
 
 ## Product Principles

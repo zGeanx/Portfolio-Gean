@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { layerIds, techByLayer } from "@/data/portfolio";
+import { layerIds, otherTechByLayer, techByLayer } from "@/data/portfolio";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { TechIcon } from "./TechIcon";
 
@@ -32,20 +32,27 @@ export function Technologies() {
                   {technologies.layers[layer]}
                 </p>
               </div>
-              <ul
-                aria-label={`${technologies.listLabel} ${layers[layer]}`}
-                className="mt-6 flex flex-wrap content-start gap-x-6 gap-y-3 md:mt-8 md:gap-x-9 md:gap-y-5 lg:mt-[calc(var(--band-peek)+0.5rem)]"
-              >
-                {techByLayer[layer].map((tech) => (
-                  <li
-                    key={tech}
-                    className="inline-flex items-center gap-2 font-display text-lg font-medium tracking-[-0.01em] md:gap-3 md:text-[1.625rem]"
-                  >
-                    <TechIcon name={tech} className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 md:mt-8 lg:mt-[calc(var(--band-peek)+0.5rem)]">
+                <ul
+                  aria-label={`${technologies.listLabel} ${layers[layer]}`}
+                  className="flex flex-wrap gap-x-6 gap-y-3 md:gap-x-9 md:gap-y-5"
+                >
+                  {techByLayer[layer].map((tech) => (
+                    <li
+                      key={tech}
+                      className="inline-flex items-center gap-2 font-display text-lg font-medium tracking-[-0.01em] md:gap-3 md:text-[1.625rem]"
+                    >
+                      <TechIcon name={tech} className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                {otherTechByLayer[layer].length > 0 && (
+                  <p className="mt-5 md:mt-6">
+                    {technologies.others}: {otherTechByLayer[layer].join(", ")}
+                  </p>
+                )}
+              </div>
             </div>
           </li>
         ))}

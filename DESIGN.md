@@ -7,7 +7,7 @@ Identidade "camada por camada": o site mostra a aplicação inteira, da tela à 
 1. **Cor é profundidade.** Claro é o que a pessoa vê (interface), preto é infraestrutura (deploy). Cabeçalho, abertura, contato e rodapé ficam sobre o preto; o meio da página é cinza-claro.
 2. **Ferrugem é a única cor viva.** `--signal` marca ação (botões principais, idioma ativo, confirmações, a requisição que atravessa as placas) e o mesmo tom identifica a camada de dados. O resto é neutro.
 3. **Sem azul, vinho, rosa ou coral.** Decisão do Gean. Erros sobre o preto usam âmbar (`--alert`), que não se confunde com a ferrugem.
-4. **As camadas são a assinatura.** Aparecem abertas nos projetos (`LayerStack`) e, discretas, atrás do retrato na abertura. Rotas, tabelas e plataformas desenhadas nas placas vêm do código dos repositórios.
+4. **As camadas são a assinatura.** Aparecem abertas nos projetos (`LayerStack`) e como abas com nome e tecnologias atrás do retrato na abertura. Rotas, tabelas e plataformas desenhadas nas placas vêm do código dos repositórios.
 5. **Celular e desktop têm o mesmo peso.** No celular a navegação fica no dock inferior.
 
 ## Cor (OKLCH, tema claro)
@@ -23,7 +23,7 @@ Identidade "camada por camada": o site mostra a aplicação inteira, da tela à 
 | `--accent`     | `oklch(0.52 0.165 38)`  | Foco sobre fundo claro            |
 | `--alert`      | `oklch(0.87 0.13 88)`   | Erro no formulário                |
 
-O tema escuro redefine os mesmos tokens em `:root.dark`. Sobre o preto, a classe `.on-abyss` troca os valores de texto, borda e destaque, então os componentes funcionam ali sem variação própria.
+O tema claro é o padrão para todo visitante; o escuro só entra por escolha no botão e redefine os mesmos tokens em `:root.dark`. Sobre o preto, a classe `.on-abyss` troca os valores de texto, borda e destaque, então os componentes funcionam ali sem variação própria.
 
 ## Tipografia
 

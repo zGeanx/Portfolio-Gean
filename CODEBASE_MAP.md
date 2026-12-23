@@ -95,7 +95,7 @@ graph TD
 | **Start Config** | `src/start.ts`          | Configuração do TanStack Start com middlewares de CSRF para `serverFn` e middleware global de captura de erro 500.                                                                                                                    | `startInstance`            | `@tanstack/react-start`, `./lib/error-page`                                                   |
 | **Router Setup** | `src/router.tsx`        | Instancia o `createRouter` integrando `QueryClient` do `@tanstack/react-query`, histórico e `scrollRestoration` como função (não devolve ao topo quem rolou antes da hidratação).                                                     | `getRouter()`              | `@tanstack/react-router`, `@tanstack/react-query`, `./routeTree.gen`                          |
 | **Root Shell**   | `src/routes/__root.tsx` | Layout raiz HTML/Head. Meta tags globais, script inline anti-flicker (claro por padrão, escuro só com preferência salva), preload das fontes Funnel Display e Funnel Sans, `NotFoundComponent` e `ErrorComponent` (via `StatusPage`). | `Route`                    | `@tanstack/react-router`, `@tanstack/react-query`, `@/data/portfolio`, `@/theme/theme-config` |
-| **Home Page**    | `src/routes/index.tsx`  | Rota principal `/`. Providers (`ThemeProvider`, `LanguageProvider`), SEO (Open Graph `profile`, Twitter, canonical, JSON-LD `Person` com `alumniOf`/`knowsAbout`), `useRevealOnScroll()`, skip link, seções e `<Toaster />`.          | `Route`                    | Componentes de portfolio, dados de `portfolio.ts`, providers                                  |
+| **Home Page**    | `src/routes/index.tsx`  | Rota principal `/`. Providers (`ThemeProvider`, `LanguageProvider`), SEO (Open Graph `profile`, Twitter, canonical, JSON-LD `Person` com `affiliation`/`knowsAbout`), `useRevealOnScroll()`, skip link, seções e `<Toaster />`.       | `Route`                    | Componentes de portfolio, dados de `portfolio.ts`, providers                                  |
 | **Route Tree**   | `src/routeTree.gen.ts`  | Árvore de rotas gerada automaticamente pelo plugin TanStack Router. **Não editar manualmente**.                                                                                                                                       | `routeTree`                | `@tanstack/react-router`                                                                      |
 
 ---
@@ -165,7 +165,7 @@ Centraliza todas as informações do profissional:
 - `techByLayer` e `otherTechByLayer`: tecnologias principais e secundárias por camada (seção Stack e `knowsAbout` do JSON-LD).
 - `layerSummary`: resumo de cada camada nas abas da abertura; precisa caber em uma linha no celular.
 - `projects`: por projeto, `layers` (tecnologias por camada), `faces` (imagem, rotas, tabelas, plataformas e host desenhados nas placas; tudo vem do código dos repositórios), `demo` (`string | null`) e `repo`. Textos em `messages.projects.entries[id]`.
-- A demo do **Books Library** está fora do ar (`demo: null`). Ao republicar, informe a URL ali.
+- Se uma demo sair do ar, use `demo: null`: o botão "Abrir projeto" some do cartão.
 
 ---
 

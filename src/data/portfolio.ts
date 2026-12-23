@@ -202,8 +202,7 @@ export const projects: Project[] = [
       platforms: ["Docker", "Render"],
       host: "docker-compose.yml",
     },
-    // A demo saiu do ar (o domínio não resolve). Ao republicar, basta informar a URL aqui.
-    demo: null,
+    demo: "https://books-library.geanluca.dev/",
     repo: "https://github.com/zGeanx/Books-Library",
   },
 ];

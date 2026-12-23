@@ -8,7 +8,7 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Technologies } from "@/components/portfolio/Technologies";
 import { scrollToSection } from "@/components/portfolio/internalNavigation";
 import { Toaster } from "@/components/ui/sonner";
-import { links, profile, siteUrl, techByLayer } from "@/data/portfolio";
+import { links, otherTechByLayer, profile, siteUrl, techByLayer } from "@/data/portfolio";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
@@ -57,7 +57,9 @@ export const Route = createFileRoute("/")({
           image: new URL(profile.portrait, siteUrl).href,
           sameAs: [links.github, links.linkedin],
           alumniOf: { "@type": "EducationalOrganization", name: profile.institution },
-          knowsAbout: Object.values(techByLayer).flat(),
+          knowsAbout: [techByLayer, otherTechByLayer].flatMap((group) =>
+            Object.values(group).flat(),
+          ),
           address: {
             "@type": "PostalAddress",
             addressLocality: profile.location.city,

@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
           url: siteUrl,
           image: new URL(profile.portrait, siteUrl).href,
           sameAs: [links.github, links.linkedin],
-          alumniOf: { "@type": "EducationalOrganization", name: profile.institution },
+          affiliation: { "@type": "EducationalOrganization", name: profile.institution },
           knowsAbout: [techByLayer, otherTechByLayer].flatMap((group) =>
             Object.values(group).flat(),
           ),

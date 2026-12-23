@@ -67,14 +67,14 @@ const ptBR = {
     },
   },
   about: {
-    title: "Formado em ADS, com projetos no ar.",
+    title: "No último semestre de ADS, com projetos no ar.",
     paragraphs: [
-      "Sou formado em Análise e Desenvolvimento de Sistemas pelo Senac RS. Construo tanto a interface quanto o back-end que sustenta o produto, cuidando de usabilidade, tipagem e organização do código.",
+      "Estou no último semestre de Análise e Desenvolvimento de Sistemas no Senac RS. Construo tanto a interface quanto o back-end que sustenta o produto, cuidando de usabilidade, tipagem e organização do código.",
       "No servidor, desenvolvo APIs REST e serviços serverless com autenticação, validação de dados e bancos relacionais, e cuido também da publicação.",
     ],
     factsLabel: "Resumo profissional",
     facts: {
-      education: { label: "Formação", value: "ADS no Senac RS, concluída em 2026" },
+      education: { label: "Formação", value: "ADS no Senac RS, último semestre" },
       location: { label: "Base", value: "Pelotas, RS" },
       opportunity: { label: "Busco", value: "Vaga full stack remota" },
     },
@@ -200,14 +200,14 @@ const en: Messages = {
     },
   },
   about: {
-    title: "Degree completed, projects live.",
+    title: "Final semester, projects already live.",
     paragraphs: [
-      "I have a degree in Systems Analysis and Development from Senac RS. I build both the interface and the back end behind the product, caring for usability, type safety and clean code.",
+      "I'm in the final semester of a Systems Analysis and Development degree at Senac RS. I build both the interface and the back end behind the product, caring for usability, type safety and clean code.",
       "On the server side, I build REST APIs and serverless services with authentication, data validation and relational databases, and I handle the deployment too.",
     ],
     factsLabel: "Professional summary",
     facts: {
-      education: { label: "Education", value: "Systems Development, Senac RS, completed in 2026" },
+      education: { label: "Education", value: "Systems Development at Senac RS, final semester" },
       location: { label: "Based in", value: "Pelotas, Brazil" },
       opportunity: { label: "Looking for", value: "Remote full-stack role" },
     },

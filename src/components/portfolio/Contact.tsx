@@ -2,11 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNod
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  ArrowDown,
   ArrowUpRight,
   Check,
   Copy,
-  FileDown,
+  FileText,
   Github,
   Linkedin,
   Loader2,
@@ -105,10 +104,15 @@ export function Contact() {
     }
   };
 
+  // No Safari, com o celular deitado, o foco no campo com erro não rola a página até ele.
+  const showInvalidField = () => {
+    setTimeout(() => document.activeElement?.scrollIntoView({ block: "center" }), 50);
+  };
+
   const submitOnShortcut = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && formStatus !== "submitting") {
       event.preventDefault();
-      void handleSubmit(onSubmit)();
+      void handleSubmit(onSubmit, showInvalidField)();
     }
   };
 
@@ -152,6 +156,12 @@ export function Contact() {
             {[
               { label: "LinkedIn", value: "Gean Luca", icon: Linkedin, href: links.linkedin },
               { label: "GitHub", value: links.githubHandle, icon: Github, href: links.github },
+              {
+                label: contact.resume,
+                value: contact.resumeDetail,
+                icon: FileText,
+                href: links.resume,
+              },
             ].map((channel) => (
               <li key={channel.label}>
                 <a
@@ -172,18 +182,6 @@ export function Contact() {
                 </a>
               </li>
             ))}
-            <li>
-              <a href={links.resume} download={links.resumeFileName} className={channelRow}>
-                <Channel
-                  icon={FileDown}
-                  label={contact.resume}
-                  value={contact.resumeDetail}
-                  action={
-                    <ArrowDown className="h-[1.125rem] w-[1.125rem] transition-transform duration-200 ease-out group-hover/row:translate-y-0.5" />
-                  }
-                />
-              </a>
-            </li>
           </ul>
         </div>
 
@@ -230,7 +228,7 @@ export function Contact() {
               </button>
             </div>
           ) : (
-            <form key="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+            <form key="form" onSubmit={handleSubmit(onSubmit, showInvalidField)} noValidate>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-auto left-[-9999px] h-px w-px overflow-hidden"

@@ -261,7 +261,13 @@
   text-decoration-thickness: 1.5px;
   text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
   text-underline-offset: 0.28em;
-  transition: text-decoration-color 160ms ease;
+  transition:
+    text-decoration-color 160ms ease,
+    opacity 160ms ease;
+
+  &:active {
+    opacity: 0.6;
+  }
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -273,7 +279,7 @@
 /* ---------- Abertura ---------- */
 
 .hero-title {
-  font-size: clamp(2.35rem, 11.4vw, 4.25rem);
+  font-size: clamp(2.125rem, 10.6vw, 4.25rem);
   line-height: 1.02;
 }
 
@@ -302,13 +308,19 @@
   }
 }
 
-/* O retrato é a camada da frente; as outras três aparecem atrás dele. */
+/* O retrato fica à frente; atrás dele, uma aba para cada camada da aplicação. */
 .hero-portrait {
   --radius: 1.75rem;
-  --step: 0.875rem;
+  --step: 2rem;
   isolation: isolate;
   position: relative;
-  padding-top: calc(3 * var(--step));
+  padding-top: calc(4 * var(--step));
+}
+
+@media (min-width: 768px) {
+  .hero-portrait {
+    --step: clamp(1.75rem, 4.6svh, 2.5rem);
+  }
 }
 
 .hero-portrait > img {
@@ -321,10 +333,18 @@
 
 .hero-plate {
   position: absolute;
-  inset: calc((3 - var(--i)) * var(--step)) calc(var(--i) * 4.5%) var(--radius);
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: var(--plate);
-  animation: plate-up 900ms var(--ease-spring) calc(860ms + var(--i) * 90ms) both;
+  inset: calc((4 - var(--i)) * var(--step)) calc(var(--i) * 2.75%) 50%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  border-radius: 1.125rem 1.125rem 0 0;
+  background: var(--band);
+  color: var(--on-band);
+  font-size: clamp(0.875rem, 1.05vw, 0.9375rem);
+  line-height: var(--step);
+  white-space: nowrap;
+  animation: plate-up 900ms var(--ease-spring) calc(860ms + var(--i) * 80ms) both;
 }
 
 @keyframes portrait-in {
@@ -339,7 +359,7 @@
 @keyframes plate-up {
   from {
     opacity: 0;
-    transform: translate3d(0, calc((var(--i) + 1) * var(--step)), 0);
+    transform: translate3d(0, calc(var(--i) * var(--step)), 0);
   }
   30% {
     opacity: 1;
@@ -373,7 +393,7 @@
   --iso-scale: 0.92;
   --flat-scale: 1.46;
   --flat-x: 0;
-  --flat-y: 13;
+  --flat-y: 14;
   container-type: inline-size;
   position: relative;
   width: 100%;
@@ -760,17 +780,17 @@
   padding-bottom: 4.75rem;
 }
 
-.band[data-layer="interface"] {
+:is(.band, .hero-plate)[data-layer="interface"] {
   --band: var(--layer-0);
   --on-band: var(--on-layer-0);
 }
 
-.band[data-layer="api"] {
+:is(.band, .hero-plate)[data-layer="api"] {
   --band: var(--layer-1);
   --on-band: var(--on-layer-1);
 }
 
-.band[data-layer="data"] {
+:is(.band, .hero-plate)[data-layer="data"] {
   --band: var(--layer-2);
   --on-band: var(--on-layer-2);
 }
@@ -778,6 +798,12 @@
 .band[data-layer="deploy"] {
   --band: var(--layer-3);
   --on-band: var(--on-layer-3);
+}
+
+/* Sobre o preto da abertura, a placa de deploy precisa de um tom acima dele. */
+.hero-plate[data-layer="deploy"] {
+  --band: var(--abyss-border);
+  --on-band: var(--abyss-foreground);
 }
 
 /* Só empilha quando a faixa inteira cabe na tela; senão o conteúdo ficaria coberto. */
@@ -789,7 +815,7 @@
 
   /* A última cobre a mais alta; sem isso a API reaparece atrás dela no fim da pilha. */
   .band:last-child {
-    min-height: 27.5rem;
+    min-height: 23rem;
   }
 
   @media (min-width: 768px) {
@@ -798,13 +824,13 @@
     }
 
     .band:last-child {
-      min-height: 25.5rem;
+      min-height: 21rem;
     }
   }
 
   @media (min-width: 1024px) {
     .band:last-child {
-      min-height: 23.5rem;
+      min-height: 0;
     }
   }
 }

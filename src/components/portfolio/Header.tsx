@@ -1,4 +1,5 @@
 import type { ComponentType, CSSProperties, MouseEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { AppWindow, Layers, Moon, Send, Sun, UserRound } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button-styles";
 import { profile, type SectionId } from "@/data/portfolio";
@@ -26,21 +27,24 @@ const pillPosition = (index: number, count: number) =>
   }) as CSSProperties;
 
 function LanguageToggle() {
-  const { language, setLanguage, messages } = useLanguage();
+  const { language, messages } = useLanguage();
 
   return (
     <div role="group" aria-label={messages.header.languageLabel} className="flex items-center">
       {languages.map((item) => {
         const active = item.code === language;
         return (
-          <button
+          <Link
             key={item.code}
-            type="button"
+            to="/{-$locale}"
+            params={{ locale: item.locale }}
+            activeOptions={{ exact: true }}
+            replace
+            resetScroll={false}
             lang={item.code}
+            hrefLang={item.code}
             title={item.name}
             aria-label={`${item.shortLabel}, ${item.name}`}
-            aria-pressed={active}
-            onClick={() => setLanguage(item.code)}
             className={cn(
               "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-semibold transition-[color,opacity] duration-150 active:opacity-60",
               active
@@ -49,7 +53,7 @@ function LanguageToggle() {
             )}
           >
             {item.shortLabel}
-          </button>
+          </Link>
         );
       })}
     </div>
@@ -146,7 +150,12 @@ export function Header() {
         </div>
       </header>
 
-      <nav aria-label={navLabel} className="dock on-abyss p-1.5 md:hidden">
+      {/* Na abertura o dock cobriria o retrato; ele entra quando a rolagem passa dela. */}
+      <nav
+        aria-label={navLabel}
+        inert={active === "inicio"}
+        className="dock on-abyss p-1.5 md:hidden"
+      >
         <ul className="relative grid grid-cols-4">
           <li
             aria-hidden

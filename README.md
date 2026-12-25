@@ -12,7 +12,7 @@ Portfólio profissional de Gean Luca, Desenvolvedor Full Stack focado em constru
 
 ## 💻 Desenvolvimento Local
 
-Pré-requisitos: Node.js 20+ e npm (ou bun).
+Pré-requisitos: Node.js 22.18+ e npm.
 
 ```sh
 # Instalar dependências
@@ -24,9 +24,27 @@ npm run dev
 # Gerar build de produção
 npm run build
 
-# Pré-visualizar build
+# Pré-visualizar o último build em http://localhost:8787
 npm run preview
+
+# Verificar: lint, tipos e testes
+npm run lint
+npm run typecheck
+npm test
 ```
+
+O GitHub Actions roda essas verificações e o build a cada push (`.github/workflows/ci.yml`).
+
+## ☁️ Publicação
+
+A publicação é manual; push no GitHub não atualiza o site.
+
+```sh
+npm run build
+npx wrangler deploy --keep-vars
+```
+
+`--keep-vars` preserva as variáveis cadastradas no painel da Cloudflare.
 
 ## 🔐 Segurança e deploy
 

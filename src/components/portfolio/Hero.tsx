@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
-import { layerIds, layerSummary, links, profile } from "@/data/portfolio";
+import { layerIds, layerSummary, profile } from "@/data/portfolio";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { scrollToSection } from "./internalNavigation";
 
@@ -51,7 +51,7 @@ export function Hero() {
               />
             </a>
             <a
-              href={links.resume}
+              href={messages.resumeFile}
               target="_blank"
               rel="noreferrer noopener"
               className={buttonClasses("outline", "md", "max-sm:flex-1 max-sm:px-4")}
@@ -81,9 +81,9 @@ export function Hero() {
             src={profile.portrait}
             alt={hero.portraitAlt}
             width={800}
-            height={1421}
+            height={800}
             fetchPriority="high"
-            className="z-[5] aspect-square object-[center_60%]"
+            className="z-[5] aspect-square"
           />
         </div>
       </div>

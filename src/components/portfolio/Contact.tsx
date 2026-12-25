@@ -12,6 +12,7 @@ import {
   Mail,
   Send,
 } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
 import { links } from "@/data/portfolio";
 import { useCopyEmail } from "@/hooks/useCopyEmail";
@@ -132,6 +133,16 @@ export function Contact() {
           <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-pretty text-abyss-muted">
             {contact.text}
           </p>
+          <a
+            href={links.whatsapp}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={buttonClasses("solid", "md", "mt-7 max-sm:w-full")}
+          >
+            <SiWhatsapp className="h-5 w-5 shrink-0" aria-hidden />
+            {contact.whatsapp}
+            <span className="sr-only">({messages.opensNewTab})</span>
+          </a>
 
           <h3 className="sr-only">{contact.channelsLabel}</h3>
           <ul className="mt-8 border-b border-abyss-border md:mt-11">
@@ -160,7 +171,7 @@ export function Contact() {
                 label: contact.resume,
                 value: contact.resumeDetail,
                 icon: FileText,
-                href: links.resume,
+                href: messages.resumeFile,
               },
             ].map((channel) => (
               <li key={channel.label}>

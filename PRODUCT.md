@@ -17,11 +17,11 @@ O trabalho deles: decidir em poucos minutos se vale chamar o Gean para uma conve
 
 ## Product Purpose
 
-Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com código aberto e demo no ar, e leva a pessoa a entrar em contato ou abrir o currículo.
+Portfólio pessoal de Gean Luca, desenvolvedor full stack em Pelotas, RS. Mostra quatro aplicações com demo no ar, três delas com código aberto, e leva a pessoa a entrar em contato ou abrir o currículo.
 
 ## Positioning
 
-Cada competência citada pode ser conferida: os quatro projetos têm repositório público e demo no ar, e juntos cobrem interface, API, banco de dados e deploy.
+Cada competência citada pode ser conferida: os quatro projetos têm demo no ar, três têm repositório público (o da API Pulso é privado), e juntos cobrem interface, API, banco de dados e deploy.
 
 ## Operating Context
 
@@ -30,10 +30,10 @@ A visita costuma começar por um link no currículo, no LinkedIn ou no GitHub. O
 ## Capabilities and Constraints
 
 - TanStack Start (React 19, Vite 8), Tailwind CSS v4, Nitro em Cloudflare Workers.
-- Bilíngue: pt-BR (padrão) e en, com paridade de chaves garantida por tipo.
+- Bilíngue: pt-BR em `/` (padrão) e inglês em `/en`, com paridade de chaves garantida por tipo.
 - Temas claro e escuro, com script anti-flicker.
 - Formulário de contato via server function + Resend, com honeypot, tempo mínimo e rate limit.
-- CSP restritiva: scripts, imagens e conexões só do próprio domínio.
+- CSP restritiva: scripts, imagens e conexões só do próprio domínio, mais o script do Web Analytics da Cloudflare.
 - IDs de seção usados em links: `inicio`, `projetos`, `sobre`, `tecnologias`, `contato`, `projeto-{id}`.
 
 ## Brand Commitments
@@ -45,7 +45,7 @@ A visita costuma começar por um link no currículo, no LinkedIn ou no GitHub. O
 
 - Projetos: Pulso TV, Sistema de Folgas, API Pulso, Books Library (`src/data/portfolio.ts`), com capturas em `src/assets/`.
 - Retrato: `src/assets/profile.webp`.
-- Currículo: `public/gean-luca-cv.pdf`.
+- Currículo: `public/gean-luca-cv.pdf` e, em inglês, `public/gean-luca-cv-en.pdf`.
 - Formação: Análise e Desenvolvimento de Sistemas, Senac RS, cursando o último semestre (dezembro de 2026).
 - Não existem depoimentos, clientes, métricas de uso ou anos de experiência registrados. Não inventar.
 

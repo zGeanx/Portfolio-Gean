@@ -11,7 +11,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "form-action 'self'",
   // O bootstrap de tema e a hidratação do TanStack usam scripts inline.
-  "script-src 'self' 'unsafe-inline'",
+  // O domínio externo é o Web Analytics da Cloudflare, que envia os dados por /cdn-cgi/rum.
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data:",

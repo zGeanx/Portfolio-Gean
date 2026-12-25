@@ -1,10 +1,16 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 export type Language = "pt-BR" | "en";
 
-export const languages: { code: Language; shortLabel: string; name: string }[] = [
-  { code: "pt-BR", shortLabel: "PT", name: "Português" },
-  { code: "en", shortLabel: "EN", name: "English" },
+/** `locale` é o trecho do endereço: o português fica na raiz e o inglês em `/en`. */
+export const languages: {
+  code: Language;
+  locale: "en" | undefined;
+  shortLabel: string;
+  name: string;
+}[] = [
+  { code: "pt-BR", locale: undefined, shortLabel: "PT", name: "Português" },
+  { code: "en", locale: "en", shortLabel: "EN", name: "English" },
 ];
 
 const ptBR = {
@@ -12,7 +18,11 @@ const ptBR = {
     title: "Gean Luca - Desenvolvedor Full Stack | React, TypeScript e APIs",
     description:
       "Portfólio de Gean Luca, desenvolvedor full stack em Pelotas, RS. Aplicações web completas com React, TypeScript, Node.js e Python, de APIs e bancos de dados ao deploy na borda.",
+    role: "Desenvolvedor Full Stack",
+    ogLocale: "pt_BR",
+    socialImage: "/og-image.png",
   },
+  resumeFile: "/gean-luca-cv.pdf",
   skipLink: "Pular para o conteúdo",
   opensNewTab: "abre em nova aba",
   header: {
@@ -46,11 +56,11 @@ const ptBR = {
   },
   projects: {
     title: "Projetos que você pode abrir.",
-    intro:
-      "O código de todos é público. Use “Ver por dentro” para separar cada aplicação em camadas.",
-    moreOnGithub: "Ver todos no GitHub",
+    intro: "Use “Ver por dentro” para separar cada aplicação em camadas.",
+    moreOnGithub: "Ver mais no GitHub",
     screenshotAlt: "Captura de tela do projeto",
     viewProject: "Abrir projeto",
+    viewEndpoints: "Ver endpoints",
     viewCode: "Ver código",
     openLayers: "Ver por dentro",
     closeLayers: "Juntar camadas",
@@ -64,6 +74,16 @@ const ptBR = {
         "API serverless que alimenta o Pulso TV, com banco D1, validação com Zod e autenticação JWT. Sincroniza a grade de jogos a cada 4 horas e tem painel administrativo em React.",
       "books-library":
         "Aplicação para cadastrar livros e buscar por título ou autor, com interface em Next.js ligada a uma API REST em Flask com SQLite, tudo em containers Docker.",
+    },
+    decisions: {
+      "pulso-tv":
+        "Os jogos vêm de duas fontes, e a mesma partida aparecia repetida. Fiz uma mescla que reconhece o mesmo confronto no mesmo dia e mostra um cartão só. Se uma fonte cai, a outra mantém a agenda.",
+      "sistema-de-folgas":
+        "Coloquei as regras em um gatilho do PostgreSQL: ninguém repete dia e turno nem passa de três pedidos ativos, venha o pedido de onde vier.",
+      "api-pulso":
+        "Ela começou em Express com MySQL. Para levá-la ao Cloudflare Workers sem reescrever tudo, criei adaptadores que fazem os mesmos controladores responder com Hono e D1.",
+      "books-library":
+        "Nasceu de um teste técnico: a API em Flask veio pronta e eu construí a interface. Também estendi a API para buscar título e autor em um campo só.",
     },
   },
   about: {
@@ -93,6 +113,7 @@ const ptBR = {
   contact: {
     title: "Vamos conversar?",
     text: "Estou aberto a vagas remotas de desenvolvedor full stack, projetos e colaborações. Escreva pelo formulário ou pelo canal que preferir.",
+    whatsapp: "Chamar no WhatsApp",
     channelsLabel: "Canais diretos",
     formTitle: "Envie uma mensagem",
     name: "Nome",
@@ -146,7 +167,11 @@ const en: Messages = {
     title: "Gean Luca - Full-Stack Developer | React, TypeScript & APIs",
     description:
       "Portfolio of Gean Luca, a full-stack developer based in Pelotas, Brazil. End-to-end web applications with React, TypeScript, Node.js and Python, from APIs and databases to edge deployment.",
+    role: "Full-Stack Developer",
+    ogLocale: "en_US",
+    socialImage: "/og-image-en.png",
   },
+  resumeFile: "/gean-luca-cv-en.pdf",
   skipLink: "Skip to content",
   opensNewTab: "opens in a new tab",
   header: {
@@ -180,10 +205,11 @@ const en: Messages = {
   },
   projects: {
     title: "Projects you can open up.",
-    intro: "All the code is public. Use “Look inside” to pull each application apart by layer.",
-    moreOnGithub: "See everything on GitHub",
+    intro: "Use “Look inside” to pull each application apart by layer.",
+    moreOnGithub: "See more on GitHub",
     screenshotAlt: "Screenshot of the project",
     viewProject: "Open project",
+    viewEndpoints: "View endpoints",
     viewCode: "View code",
     openLayers: "Look inside",
     closeLayers: "Close layers",
@@ -197,6 +223,16 @@ const en: Messages = {
         "The serverless API that feeds Pulso TV, with a D1 database, Zod validation and JWT authentication. It syncs the match schedule every 4 hours and has a React admin panel.",
       "books-library":
         "An application for adding books and searching by title or author, with a Next.js interface connected to a Flask REST API on SQLite, all in Docker containers.",
+    },
+    decisions: {
+      "pulso-tv":
+        "Matches come from two sources, and the same game used to show up twice. I built a merge that recognizes the same fixture on the same day and shows a single card. If one source goes down, the other keeps the schedule running.",
+      "sistema-de-folgas":
+        "I put the rules in a PostgreSQL trigger: nobody can repeat a day and shift or go over three active requests, no matter where the request comes from.",
+      "api-pulso":
+        "It started on Express with MySQL. To move it to Cloudflare Workers without a rewrite, I built adapters that let the same controllers run on Hono and D1.",
+      "books-library":
+        "It started as a technical test: the Flask API was provided and I built the interface. I also extended the API to search title and author from a single field.",
     },
   },
   about: {
@@ -226,6 +262,7 @@ const en: Messages = {
   contact: {
     title: "Let's talk?",
     text: "I'm open to remote full-stack developer roles, projects and collaborations. Reach out through the form or whichever channel you prefer.",
+    whatsapp: "Message me on WhatsApp",
     channelsLabel: "Direct channels",
     formTitle: "Send a message",
     name: "Name",
@@ -265,44 +302,25 @@ const en: Messages = {
   },
 };
 
-const messages: Record<Language, Messages> = { "pt-BR": ptBR, en };
+export const messages: Record<Language, Messages> = { "pt-BR": ptBR, en };
 
 type LanguageContextValue = {
   language: Language;
-  setLanguage: (language: Language) => void;
   messages: Messages;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function isLanguage(value: string | null): value is Language {
-  return value === "pt-BR" || value === "en";
-}
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("pt-BR");
-
-  useEffect(() => {
-    const savedLanguage = window.localStorage.getItem("portfolio-language");
-    if (isLanguage(savedLanguage)) setLanguageState(savedLanguage);
-  }, []);
-
-  useEffect(() => {
-    const currentMessages = messages[language];
-    document.documentElement.lang = language;
-    document.title = currentMessages.meta.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", currentMessages.meta.description);
-  }, [language]);
-
-  const setLanguage = (nextLanguage: Language) => {
-    setLanguageState(nextLanguage);
-    window.localStorage.setItem("portfolio-language", nextLanguage);
-  };
-
+/** O idioma vem do endereço da página (`/` ou `/en`). */
+export function LanguageProvider({
+  language,
+  children,
+}: {
+  language: Language;
+  children: ReactNode;
+}) {
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, messages: messages[language] }}>
+    <LanguageContext.Provider value={{ language, messages: messages[language] }}>
       {children}
     </LanguageContext.Provider>
   );

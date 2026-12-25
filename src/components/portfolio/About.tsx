@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { buttonClasses, buttonIconNudge } from "@/components/ui/button-styles";
-import { links } from "@/data/portfolio";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const factIds = ["education", "location", "opportunity"] as const;
@@ -24,7 +23,7 @@ export function About() {
               ))}
             </div>
             <a
-              href={links.resume}
+              href={messages.resumeFile}
               target="_blank"
               rel="noreferrer noopener"
               className={buttonClasses("outline", "md", "mt-7")}

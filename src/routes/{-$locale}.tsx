@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { About } from "@/components/portfolio/About";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
@@ -11,40 +11,62 @@ import { Toaster } from "@/components/ui/sonner";
 import { links, otherTechByLayer, profile, siteUrl, techByLayer } from "@/data/portfolio";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
-import { LanguageProvider, useLanguage } from "@/i18n/LanguageProvider";
+import {
+  LanguageProvider,
+  languages,
+  messages,
+  useLanguage,
+  type Language,
+} from "@/i18n/LanguageProvider";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 
-const title = "Gean Luca - Desenvolvedor Full Stack | React, TypeScript e APIs";
-const description =
-  "Portfólio de Gean Luca, desenvolvedor full stack em Pelotas, RS. Aplicações web completas com React, TypeScript, Node.js e Python, de APIs e bancos de dados ao deploy na borda.";
-const socialImage = new URL("/og-image.png", siteUrl).href;
-const socialImageAlt = `${profile.name}, ${profile.role}`;
+const languageUrl = (locale = "") => new URL(locale, siteUrl).href;
 
-export const Route = createFileRoute("/")({
-  head: () => ({
+const languageFrom = (locale: string | undefined): Language => (locale === "en" ? "en" : "pt-BR");
+
+function portfolioHead(language: Language) {
+  const { title, description, role, ogLocale, socialImage } = messages[language].meta;
+  const url = languageUrl(languages.find((item) => item.code === language)?.locale);
+  const image = new URL(socialImage, siteUrl).href;
+  const imageAlt = `${profile.name}, ${role}`;
+
+  return {
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: siteUrl },
-      { property: "og:locale", content: "pt_BR" },
-      { property: "og:locale:alternate", content: "en_US" },
-      { property: "og:image", content: socialImage },
+      { property: "og:url", content: url },
+      { property: "og:locale", content: ogLocale },
+      ...languages
+        .filter((item) => item.code !== language)
+        .map((item) => ({
+          property: "og:locale:alternate",
+          content: messages[item.code].meta.ogLocale,
+        })),
+      { property: "og:image", content: image },
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: socialImageAlt },
+      { property: "og:image:alt", content: imageAlt },
       { property: "profile:first_name", content: "Gean" },
       { property: "profile:last_name", content: "Luca" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: socialImage },
-      { name: "twitter:image:alt", content: socialImageAlt },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
-    links: [{ rel: "canonical", href: siteUrl }],
+    links: [
+      { rel: "canonical", href: url },
+      ...languages.map((item) => ({
+        rel: "alternate",
+        hrefLang: item.code,
+        href: languageUrl(item.locale),
+      })),
+      { rel: "alternate", hrefLang: "x-default", href: siteUrl },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -52,8 +74,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: profile.name,
-          jobTitle: profile.role,
-          url: siteUrl,
+          jobTitle: role,
+          url,
           image: new URL(profile.portrait, siteUrl).href,
           sameAs: [links.github, links.linkedin],
           affiliation: { "@type": "EducationalOrganization", name: profile.institution },
@@ -69,14 +91,24 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-  }),
+  };
+}
+
+/** Uma rota só para `/` e `/en`: trocar de idioma não remonta a página nem apaga o formulário. */
+export const Route = createFileRoute("/{-$locale}")({
+  beforeLoad: ({ params }) => {
+    if (params.locale !== undefined && params.locale !== "en") throw notFound();
+  },
+  head: ({ params }) => portfolioHead(languageFrom(params.locale)),
   component: Index,
 });
 
 function Index() {
+  const { locale } = Route.useParams();
+
   return (
     <ThemeProvider>
-      <LanguageProvider>
+      <LanguageProvider language={languageFrom(locale)}>
         <PortfolioPage />
       </LanguageProvider>
     </ThemeProvider>

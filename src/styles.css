@@ -866,7 +866,8 @@
     opacity 200ms ease;
 }
 
-/* O teclado virtual já ocupa a base da tela: a barra sai do caminho ao digitar. */
+/* Fora na abertura (inert) e ao digitar, quando o teclado virtual já ocupa a base da tela. */
+.dock[inert],
 body:has(form :is(input, textarea):focus) .dock {
   opacity: 0;
   pointer-events: none;

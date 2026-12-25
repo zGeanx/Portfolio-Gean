@@ -69,7 +69,7 @@ const ptBR = {
       "pulso-tv":
         "Plataforma para acompanhar canais e jogos ao vivo, com agenda esportiva, busca global e player integrado. As rotas de servidor rodam em Cloudflare Workers e buscam jogos na API Pulso.",
       "sistema-de-folgas":
-        "Sistema para pedir e aprovar folgas. O portal em React grava as solicitações no PostgreSQL do Supabase e atualiza a escala em tempo real. O painel administrativo entra com JWT emitido por uma API em Django REST Framework.",
+        "Sistema para pedir e aprovar folgas. O portal em React envia os pedidos a uma API em Django REST Framework, que grava no PostgreSQL do Supabase. O painel administrativo entra com JWT.",
       "api-pulso":
         "API serverless que alimenta o Pulso TV, com banco D1, validação com Zod e autenticação JWT. Sincroniza a grade de jogos a cada 4 horas e tem painel administrativo em React.",
       "books-library":
@@ -79,7 +79,7 @@ const ptBR = {
       "pulso-tv":
         "Os jogos vêm de duas fontes, e a mesma partida aparecia repetida. Fiz uma mescla que reconhece o mesmo confronto no mesmo dia e mostra um cartão só. Se uma fonte cai, a outra mantém a agenda.",
       "sistema-de-folgas":
-        "Coloquei as regras em um gatilho do PostgreSQL: ninguém repete dia e turno nem passa de três pedidos ativos, venha o pedido de onde vier.",
+        "Deixei as regras e as permissões na API: ninguém repete dia e turno nem passa de três pedidos ativos, e só um administrador aprova. O portal público mostra apenas a escala aprovada.",
       "api-pulso":
         "Ela começou em Express com MySQL. Para levá-la ao Cloudflare Workers sem reescrever tudo, criei adaptadores que fazem os mesmos controladores responder com Hono e D1.",
       "books-library":
@@ -218,7 +218,7 @@ const en: Messages = {
       "pulso-tv":
         "A platform for following live channels and matches, with a sports schedule, global search and an embedded player. Its server routes run on Cloudflare Workers and fetch matches from API Pulso.",
       "sistema-de-folgas":
-        "A system for requesting and approving days off. The React portal writes requests to PostgreSQL on Supabase and updates the schedule in real time. The admin panel signs in with a JWT issued by a Django REST Framework API.",
+        "A system for requesting and approving days off. The React portal sends requests to a Django REST Framework API, which stores them in PostgreSQL on Supabase. The admin panel signs in with JWT.",
       "api-pulso":
         "The serverless API that feeds Pulso TV, with a D1 database, Zod validation and JWT authentication. It syncs the match schedule every 4 hours and has a React admin panel.",
       "books-library":
@@ -228,7 +228,7 @@ const en: Messages = {
       "pulso-tv":
         "Matches come from two sources, and the same game used to show up twice. I built a merge that recognizes the same fixture on the same day and shows a single card. If one source goes down, the other keeps the schedule running.",
       "sistema-de-folgas":
-        "I put the rules in a PostgreSQL trigger: nobody can repeat a day and shift or go over three active requests, no matter where the request comes from.",
+        "I kept the rules and permissions in the API: nobody can repeat a day and shift or go over three active requests, and only an admin approves. The public portal shows nothing but the approved schedule.",
       "api-pulso":
         "It started on Express with MySQL. To move it to Cloudflare Workers without a rewrite, I built adapters that let the same controllers run on Hono and D1.",
       "books-library":

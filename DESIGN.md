@@ -8,7 +8,7 @@ Identidade "camada por camada": o site mostra a aplicação inteira, da tela à 
 2. **Ferrugem é a única cor viva.** `--signal` marca ação (botões principais, idioma ativo, confirmações, a requisição que atravessa as placas) e o mesmo tom identifica a camada de dados. O resto é neutro.
 3. **Sem azul, vinho, rosa ou coral.** Decisão do Gean. Erros sobre o preto usam âmbar (`--alert`), que não se confunde com a ferrugem.
 4. **As camadas são a assinatura.** Aparecem abertas nos projetos (`LayerStack`) e como abas com nome e tecnologias atrás do retrato na abertura. Rotas, tabelas e plataformas desenhadas nas placas vêm do código dos repositórios.
-5. **Celular e desktop têm o mesmo peso.** No celular a navegação fica no dock inferior.
+5. **Celular e desktop têm o mesmo peso.** No celular a navegação fica no dock inferior, que só aparece depois da abertura para não cobrir o retrato.
 
 ## Cor (OKLCH, tema claro)
 

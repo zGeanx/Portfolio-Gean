@@ -1,7 +1,12 @@
+import booksLibrary640 from "@/assets/books-library-640.webp";
 import booksLibraryShot from "@/assets/books-library.webp";
 import profileShot from "@/assets/profile.webp";
+import pulsoApi640 from "@/assets/pulso-api-640.webp";
 import pulsoApiShot from "@/assets/pulso-api.webp";
+import pulsoTv640 from "@/assets/pulso-tv-640.webp";
+import pulsoTv960 from "@/assets/pulso-tv-960.webp";
 import pulsoTvShot from "@/assets/pulso-tv.webp";
+import sistemaFolgas640 from "@/assets/sistema-de-folgas-640.webp";
 import sistemaFolgasShot from "@/assets/sistema-de-folgas.webp";
 
 export const siteUrl = "https://geanluca.dev/";
@@ -20,7 +25,7 @@ export const links = {
   githubHandle: "@zGeanx",
   linkedin: "https://www.linkedin.com/in/gean-luca-a758b5215",
   email: "geanlucadias12@gmail.com",
-  resume: "/gean-luca-cv.pdf",
+  whatsapp: "https://wa.me/5553991863766",
 };
 
 export const sectionIds = ["inicio", "projetos", "sobre", "tecnologias", "contato"] as const;
@@ -75,6 +80,8 @@ export const otherTechByLayer: Record<LayerId, readonly string[]> = {
 export type StackFaces = {
   image: string;
   imageSize: readonly [width: number, height: number];
+  /** Versões menores da mesma captura, para telas que não precisam da original. */
+  imageSrcSet: string;
   routes: readonly (readonly [method: string, path: string])[];
   tables: readonly { name: string; columns: readonly string[] }[];
   platforms: readonly string[];
@@ -91,7 +98,10 @@ export type Project = {
   /** Separa as camadas sozinho na primeira vez que o cartão entra na tela. */
   opensOnScroll?: boolean;
   demo: string | null;
-  repo: string;
+  /** A demo é a lista de endpoints em JSON, não uma tela: muda o texto do botão. */
+  demoIsApi?: boolean;
+  /** `null` quando o repositório é privado: o botão "Ver código" some do cartão. */
+  repo: string | null;
 };
 
 const matchTables = [
@@ -112,6 +122,7 @@ export const projects: Project[] = [
     faces: {
       image: pulsoTvShot,
       imageSize: [1440, 900],
+      imageSrcSet: `${pulsoTv640} 640w, ${pulsoTv960} 960w, ${pulsoTvShot} 1440w`,
       routes: [
         ["GET", "/api/pulso/matches"],
         ["GET", "/api/pulso/embeds"],
@@ -136,6 +147,7 @@ export const projects: Project[] = [
     faces: {
       image: sistemaFolgasShot,
       imageSize: [1280, 800],
+      imageSrcSet: `${sistemaFolgas640} 640w, ${sistemaFolgasShot} 1280w`,
       routes: [
         ["POST", "/api/auth/login/"],
         ["GET", "/api/auth/me/"],
@@ -164,7 +176,8 @@ export const projects: Project[] = [
     },
     faces: {
       image: pulsoApiShot,
-      imageSize: [960, 600],
+      imageSize: [1071, 669],
+      imageSrcSet: `${pulsoApi640} 640w, ${pulsoApiShot} 1071w`,
       routes: [
         ["GET", "/api/public/matches"],
         ["GET", "/api/public/embeds"],
@@ -176,7 +189,8 @@ export const projects: Project[] = [
     },
     opensOnScroll: true,
     demo: "https://api.pulso-tv.online/",
-    repo: "https://github.com/zGeanx/api",
+    demoIsApi: true,
+    repo: null,
   },
   {
     id: "books-library",
@@ -190,6 +204,7 @@ export const projects: Project[] = [
     faces: {
       image: booksLibraryShot,
       imageSize: [924, 578],
+      imageSrcSet: `${booksLibrary640} 640w, ${booksLibraryShot} 924w`,
       routes: [
         ["GET", "/api/v1/books"],
         ["POST", "/api/v1/books"],

@@ -29,6 +29,9 @@ function SlabFace({
     return (
       <img
         src={faces.image}
+        srcSet={faces.imageSrcSet}
+        // A placa é ampliada por transform; o navegador não enxerga esse tamanho sozinho.
+        sizes="(min-width: 768px) 41rem, 78vw"
         alt={imageAlt}
         width={faces.imageSize[0]}
         height={faces.imageSize[1]}

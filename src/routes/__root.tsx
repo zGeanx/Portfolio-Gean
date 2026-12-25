@@ -1,8 +1,8 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
@@ -47,7 +47,7 @@ function NotFoundComponent() {
       title="Página não encontrada."
       text="Este endereço não existe ou foi alterado. Volte ao início para conhecer meus projetos."
     >
-      <Link to="/" className={buttonClasses("primary")}>
+      <Link to="/{-$locale}" params={{ locale: undefined }} className={buttonClasses("primary")}>
         Voltar ao início
       </Link>
     </StatusPage>
@@ -80,7 +80,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -106,14 +106,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
 
   shellComponent: RootShell,
-  component: RootComponent,
+  component: Outlet,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const language = useLocation({
+    select: ({ pathname }) => (/^\/en\/?$/.test(pathname) ? "en" : "pt-BR"),
+  });
+
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang={language} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -122,15 +126,5 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Outlet />
-    </QueryClientProvider>
   );
 }

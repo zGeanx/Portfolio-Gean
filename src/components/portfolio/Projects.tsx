@@ -22,6 +22,7 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
   const stageRef = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
   const wide = layout !== "half";
+  const demoLabel = project.demoIsApi ? labels.viewEndpoints : labels.viewProject;
 
   // Mostra a vista por camadas uma única vez; depois disso, só o botão manda.
   useEffect(() => {
@@ -105,6 +106,7 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
             {project.name}
           </h3>
           <p className="mt-3 text-pretty text-muted-foreground">{labels.entries[project.id]}</p>
+          <p className="mt-3 text-pretty">{labels.decisions[project.id]}</p>
 
           <h4 className="sr-only">{labels.layersLabel}</h4>
           <dl className="mt-6">
@@ -130,23 +132,25 @@ function ProjectCase({ project, layout }: { project: Project; layout: ProjectLay
                 href={project.demo}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`${labels.viewProject}: ${project.name} (${opensNewTab})`}
+                aria-label={`${demoLabel}: ${project.name} (${opensNewTab})`}
                 className={buttonClasses("solid", "sm", "max-sm:flex-1")}
               >
-                {labels.viewProject}
+                {demoLabel}
                 <ArrowUpRight className={buttonIconNudge} aria-hidden />
               </a>
             )}
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={`${labels.viewCode}: ${project.name} (${opensNewTab})`}
-              className={buttonClasses("outline", "sm", "max-sm:flex-1")}
-            >
-              <Github className="h-4 w-4 shrink-0" aria-hidden />
-              {labels.viewCode}
-            </a>
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`${labels.viewCode}: ${project.name} (${opensNewTab})`}
+                className={buttonClasses("outline", "sm", "max-sm:flex-1")}
+              >
+                <Github className="h-4 w-4 shrink-0" aria-hidden />
+                {labels.viewCode}
+              </a>
+            )}
           </div>
         </div>
       </article>
